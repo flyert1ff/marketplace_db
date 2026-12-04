@@ -28,6 +28,24 @@ class VerboseNames:
     PRICE             = 'Цена'
     STOCK_QUANTITY    = 'Остаток на складе'
     PRODUCT_OFFER     = 'Торговое предложение'
+    PROMOCODE_CODE    = 'Код промокода'
+    DISCOUNT_PERCENT  = 'Скидка (%)'
+    VALID_UNTIL       = 'Действует до'
+    PROMOCODE         = 'Промокод'
+    ORDER_DATE        = 'Дата заказа'
+    TOTAL_AMOUNT      = 'Итоговая сумма'
+    STATUS            = 'Статус'
+    OFFERS            = 'Позиции'
+    ORDER_INFO        = 'Заказ'
+    ORDER             = 'Заказ'
+    OFFER             = 'Торговое предложение'
+    QUANTITY          = 'Количество'
+    PRICE_AT_PURCHASE = 'Цена на момент покупки'
+    ORDER_ITEM        = 'Позиция заказа'
+    SCORE             = 'Оценка'
+    COMMENT           = 'Текст отзыва'
+    CREATED_AT        = 'Дата публикации'
+    REVIEW            = 'Отзыв'
 
 
 class PluralNames:
@@ -40,6 +58,10 @@ class PluralNames:
     SELLERS           = 'Продавцы'
     SELLER_REQUISITES = 'Реквизиты продавцов'
     PRODUCT_OFFERS    = 'Торговые предложения'
+    PROMOCODES        = 'Промокоды'
+    ORDER_INFOS       = 'Заказы'
+    ORDER_ITEMS       = 'Позиции заказов'
+    REVIEWS           = 'Отзывы'
 
 
 class DisplayTemplates:
@@ -49,3 +71,7 @@ class DisplayTemplates:
     CUSTOMER_PROFILE   = 'Профиль: {customer}'
     SELLER_REQUISITES  = '{seller_name} (ИНН {inn})'
     PRODUCT_OFFER      = '{product_name} — {seller_name} ({price})'
+    PROMOCODE          = '{code} (-{discount}%)'
+    ORDER_INFO         = 'Заказ №{pk} ({status})'
+    ORDER_ITEM         = 'Заказ №{order_id} | {product_name} x{quantity}'
+    REVIEW             = 'Отзыв на {product_name} ({rating}/{max_rating})'
