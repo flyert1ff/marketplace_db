@@ -2,8 +2,9 @@
 
 from shop.models.catalog import Category, Product
 from shop.models.customer import Customer, CustomerProfile
+from shop.models.order import OrderInfo, OrderItem, Promocode
+from shop.models.review import Review
 from shop.models.seller import ProductOffer, Seller, SellerRequisites
-
 
 __all__ = [
     'Category',
@@ -12,5 +13,9 @@ __all__ = [
     'CustomerProfile',
     'Seller',
     'SellerRequisites',
-    'ProductOffer'
+    'ProductOffer',
+    'Promocode',
+    'OrderInfo',
+    'OrderItem',
+    'Review',
 ]
