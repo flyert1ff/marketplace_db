@@ -15,6 +15,7 @@ import os
 import sys
 from dotenv import load_dotenv
 
+from config.constants import SessionConfig
 
 from config.db import build_database_config
 
@@ -130,3 +131,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+SESSION_COOKIE_HTTPONLY = SessionConfig.COOKIE_HTTPONLY
+CSRF_COOKIE_HTTPONLY    = SessionConfig.CSRF_HTTPONLY
+SESSION_COOKIE_SAMESITE = SessionConfig.COOKIE_SAMESITE
+SESSION_COOKIE_AGE      = SessionConfig.SESSION_AGE_SEC

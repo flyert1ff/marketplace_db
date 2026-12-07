@@ -20,7 +20,6 @@ class DbDefaults:
     HOST   = 'localhost'
     PORT   = '5432'
 
-
 class SchemaCommands:
     """Определяет команды управления, требующие прав владельца схемы БД"""
 
@@ -53,3 +52,11 @@ class RoleMessages:
     MISSING_ENV    = 'В файле .env не заданы обязательные переменные окружения'
     ROLE_CREATED   = 'Роль {role} успешно создана и получила права доступа'
     ROLE_EXISTS    = 'Роль {role} уже существует, права доступа обновлены'
+
+class SessionConfig:
+    """Определеяет параметры безопасности пользовательских сессий и cookies"""
+
+    COOKIE_HTTPONLY = True
+    CSRF_HTTPONLY   = True
+    COOKIE_SAMESITE = 'Lax'
+    SESSION_AGE_SEC = 28800
