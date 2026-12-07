@@ -46,7 +46,7 @@ class VerboseNames:
     COMMENT           = 'Текст отзыва'
     CREATED_AT        = 'Дата публикации'
     REVIEW            = 'Отзыв'
-
+    USER_ACCOUNT      = 'Учетная запись'
 
 class PluralNames:
     """Определяет человекочитаемые названия сущностей во множественном числе"""
