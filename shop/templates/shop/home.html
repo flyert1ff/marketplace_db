@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3>Добро пожаловать, {{ user.username }}!</h3>
+        <p class="text-muted">Текущая роль в системе: <strong>{{ user_role }}</strong></p>
+        {% if user_role == role_names.ADMIN %}
+        <a href="{% url 'user_list' %}" class="btn btn-outline-primary">Управление пользователями</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

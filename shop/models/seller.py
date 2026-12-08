@@ -2,6 +2,7 @@
 
 from django.db import models
 from django.db.models import Q
+from django.conf import settings
 
 from shop.constants.domain import (
     DecimalConfig,
@@ -27,6 +28,7 @@ class Seller(models.Model):
         name:          уникальное наименование магазина
         contact_email: уникальный контактный email продавца
         rating:        денормализованный агрегированный рейтинг продавца
+        user:          необязательная ссылка на учетную запись входа
     """
 
     name = models.CharField(
@@ -44,6 +46,14 @@ class Seller(models.Model):
         default=DefaultValues.DECIMAL_ZERO,
         verbose_name=VerboseNames.RATING,
     )
+    user = models.OneToOneField(
+            settings.AUTH_USER_MODEL,
+            on_delete=models.SET_NULL,
+            null=True,
+            blank=True,
+            related_name=RelatedNames.SELLER_ACCOUNT,
+            verbose_name=VerboseNames.USER_ACCOUNT
+        )
 
     class Meta:
         """Определяет параметры таблицы и ограничения продавцов"""

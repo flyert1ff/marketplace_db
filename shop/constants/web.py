@@ -1,0 +1,59 @@
+"""Содержит константы маршрутов, шаблонов, ключей контекста и сообщений интерфейса"""
+
+
+class RoutePaths:
+    """Определяет URL-пути веб-интерфейса приложения"""
+
+    HOME            = ''
+    LOGIN           = 'login/'
+    LOGOUT          = 'logout/'
+    PASSWORD_CHANGE = 'password-change/'
+    USER_LIST       = 'users/'
+    USER_TOGGLE     = 'users/<int:user_id>/toggle/'
+
+
+class RouteNames:
+    """Определяет именованные маршруты Django для шаблонов и редиректов"""
+
+    HOME            = 'home'
+    LOGIN           = 'login'
+    LOGOUT          = 'logout'
+    PASSWORD_CHANGE = 'password_change'
+    USER_LIST       = 'user_list'
+    USER_TOGGLE     = 'user_toggle'
+
+
+class TemplatePaths:
+    """Определяет пути к HTML-шаблонам приложения"""
+
+    BASE            = 'shop/base.html'
+    HOME            = 'shop/home.html'
+    LOGIN           = 'shop/login.html'
+    PASSWORD_CHANGE = 'shop/password_change.html'
+    USER_LIST       = 'shop/user_list.html'
+    FORBIDDEN       = '403.html'
+
+
+class ContextKeys:
+    """Определяет ключи словарей контекста, передаваемых в шаблоны"""
+
+    USER_ROLE  = 'user_role'
+    ROLE_NAMES = 'role_names'
+    USERS      = 'users'
+
+
+class UserQueryFields:
+    """Определяет имена полей модели User для выборок и сортировки"""
+
+    USERNAME = 'username'
+    GROUPS   = 'groups'
+
+
+class WebMessages:
+    """Определяет уведомления и сообщения об ошибках для пользователя"""
+
+    ACCOUNT_BLOCKED  = 'Ваша учетная запись заблокирована администратором'
+    PASSWORD_CHANGED = 'Пароль успешно изменен'
+    USER_ACTIVATED   = 'Учетная запись пользователя разблокирована'
+    USER_DEACTIVATED = 'Учетная запись пользователя заблокирована'
+    ACCESS_DENIED    = 'Недостаточно прав для доступа к разделу'

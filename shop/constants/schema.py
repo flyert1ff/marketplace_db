@@ -63,24 +63,28 @@ class RelatedNames:
     """Определяет имена обратных связей (related_name) для ORM
 
     Attributes:
-        SUBCATEGORIES: обратная связь для дочерних категорий
-        PRODUCTS:      обратная связь для товаров
-        PROFILE:       обратная связь для профиля покупателя
-        REQUISITES:    обратная связь для реквизитов продавца
-        OFFERS:        обратная связь для торговых предложений
-        ORDER_ITEMS:   обратная связь для позиций заказа
-        ORDERS:        обратная связь для заказов
-        REVIEWS:       обратная связь для отзывов
+        SUBCATEGORIES:      обратная связь для дочерних категорий
+        PRODUCTS:           обратная связь для товаров
+        PROFILE:            обратная связь для профиля покупателя
+        REQUISITES:         обратная связь для реквизитов продавца
+        OFFERS:             обратная связь для торговых предложений
+        ORDER_ITEMS:        обратная связь для позиций заказа
+        ORDERS:             обратная связь для заказов
+        REVIEWS:            обратная связь для отзывов
+        CUSTOMER_ACCOUNT    обратная связь для аккаунта клиента
+        SELLER_ACCOUNT      обратная связь для аккаунта продавца
     """
 
-    SUBCATEGORIES = 'subcategories'
-    PRODUCTS      = 'products'
-    PROFILE       = 'profile'
-    REQUISITES    = 'requisites'
-    OFFERS        = 'offers'
-    ORDER_ITEMS   = 'order_items'
-    ORDERS        = 'orders'
-    REVIEWS       = 'reviews'
+    SUBCATEGORIES    = 'subcategories'
+    PRODUCTS         = 'products'
+    PROFILE          = 'profile'
+    REQUISITES       = 'requisites'
+    OFFERS           = 'offers'
+    ORDER_ITEMS      = 'order_items'
+    ORDERS           = 'orders'
+    REVIEWS          = 'reviews'
+    CUSTOMER_ACCOUNT = 'customer_account'
+    SELLER_ACCOUNT   = 'seller_account'
 
 
 class ModelRefs:

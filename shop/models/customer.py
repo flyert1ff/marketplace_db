@@ -1,7 +1,8 @@
-"""Содержит доменные модели покупателей и их профилей."""
+"""Содержит доменные модели покупателей и их профилей"""
 
 from django.db import models
 from django.db.models import Q
+from django.conf import settings
 
 from shop.constants.choices import GenderChoices
 from shop.constants.domain import FieldLengths
@@ -13,9 +14,10 @@ class Customer(models.Model):
     """Представляет учетную сущность покупателя
 
     Attributes:
-        first_name: имя покупателя
-        last_name: фамилия покупателя
-        email: уникальный адрес электронной почты покупателя
+        first_name:    имя покупателя
+        last_name:     фамилия покупателя
+        email:         уникальный адрес электронной почты покупателя
+        user:          необязательная ссылка на учетную запись входа
     """
 
     first_name = models.CharField(
@@ -29,6 +31,15 @@ class Customer(models.Model):
     email = models.EmailField(
         unique=True,
         verbose_name=VerboseNames.EMAIL,
+    )
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name=RelatedNames.CUSTOMER_ACCOUNT,
+        verbose_name=VerboseNames.USER_ACCOUNT
     )
 
     class Meta:

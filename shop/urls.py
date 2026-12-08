@@ -1,0 +1,22 @@
+"""Определяет маршруты веб-приложения магазина"""
+
+from django.contrib.auth.views import LogoutView
+from django.urls import path
+
+from shop.constants.web import RouteNames, RoutePaths
+from shop.views.auth import (
+    ShopLoginView,
+    ShopPasswordChangeView,
+    home_view,
+    user_list_view,
+    user_toggle_block_view,
+)
+
+urlpatterns = [
+    path(RoutePaths.HOME,            home_view,                    name=RouteNames.HOME),
+    path(RoutePaths.LOGIN,           ShopLoginView.as_view(),      name=RouteNames.LOGIN),
+    path(RoutePaths.LOGOUT,          LogoutView.as_view(),         name=RouteNames.LOGOUT),
+    path(RoutePaths.PASSWORD_CHANGE, ShopPasswordChangeView.as_view(), name=RouteNames.PASSWORD_CHANGE),
+    path(RoutePaths.USER_LIST,       user_list_view,               name=RouteNames.USER_LIST),
+    path(RoutePaths.USER_TOGGLE,     user_toggle_block_view,       name=RouteNames.USER_TOGGLE),
+]

@@ -15,6 +15,7 @@ import os
 import sys
 from dotenv import load_dotenv
 
+from config.constants import SessionConfig, AuthRedirectConfig
 
 from config.db import build_database_config
 
@@ -55,6 +56,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'shop.middleware.ActiveUserMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -69,6 +71,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'shop.context_processors.role_context',
             ],
         },
     },
@@ -130,3 +133,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+SESSION_COOKIE_HTTPONLY = SessionConfig.COOKIE_HTTPONLY
+CSRF_COOKIE_HTTPONLY    = SessionConfig.CSRF_HTTPONLY
+SESSION_COOKIE_SAMESITE = SessionConfig.COOKIE_SAMESITE
+SESSION_COOKIE_AGE      = SessionConfig.SESSION_AGE_SEC
+
+LOGIN_URL               = AuthRedirectConfig.LOGIN_URL
+LOGIN_REDIRECT_URL      = AuthRedirectConfig.LOGIN_REDIRECT_URL
+LOGOUT_REDIRECT_URL     = AuthRedirectConfig.LOGOUT_REDIRECT_URL
