@@ -1,0 +1,48 @@
+{% extends "shop/base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h3 class="mb-3">Управление учетными записями</h3>
+<table class="table table-bordered bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Логин</th>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Статус</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email|default:"—" }}</td>
+            <td>
+                {% if u.is_superuser %}{{ role_names.ADMIN }}
+                {% else %}{{ u.groups.first.name|default:"—" }}{% endif %}
+            </td>
+            <td>
+                {% if u.is_active %}<span class="badge bg-success">Активен</span>
+                {% else %}<span class="badge bg-danger">Заблокирован</span>{% endif %}
+            </td>
+            <td>
+                {% if u.id != user.id %}
+                <form method="post" action="{% url 'user_toggle' u.id %}" class="d-inline">
+                    {% csrf_token %}
+                    {% if u.is_active %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Заблокировать</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-sm btn-outline-success">Разблокировать</button>
+                    {% endif %}
+                </form>
+                {% else %}
+                <span class="text-muted small">Текущий аккаунт</span>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
