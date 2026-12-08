@@ -60,3 +60,10 @@ class SessionConfig:
     CSRF_HTTPONLY   = True
     COOKIE_SAMESITE = 'Lax'
     SESSION_AGE_SEC = 28800
+
+class AuthRedirectConfig:
+    """Определяет имена маршрутов для перенаправления при входе и выходе"""
+
+    LOGIN_URL           = 'login'
+    LOGIN_REDIRECT_URL  = 'home'
+    LOGOUT_REDIRECT_URL = 'login'
