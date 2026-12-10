@@ -10,6 +10,8 @@ class RoutePaths:
     PASSWORD_CHANGE = 'password-change/'
     USER_LIST       = 'users/'
     USER_TOGGLE     = 'users/<int:user_id>/toggle/'
+    CATALOG         = 'catalog/'
+    PRODUCT_DETAIL  = 'products/<int:product_id>/'
 
 
 class RouteNames:
@@ -21,6 +23,8 @@ class RouteNames:
     PASSWORD_CHANGE = 'password_change'
     USER_LIST       = 'user_list'
     USER_TOGGLE     = 'user_toggle'
+    CATALOG         = 'catalog'
+    PRODUCT_DETAIL  = 'product_detail'
 
 
 class TemplatePaths:
@@ -32,14 +36,24 @@ class TemplatePaths:
     PASSWORD_CHANGE = 'shop/password_change.html'
     USER_LIST       = 'shop/user_list.html'
     FORBIDDEN       = '403.html'
+    CATALOG_LIST    = 'shop/catalog_list.html'
+    PRODUCT_DETAIL  = 'shop/product_detail.html'
 
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
 
-    USER_ROLE  = 'user_role'
-    ROLE_NAMES = 'role_names'
-    USERS      = 'users'
+    USER_ROLE       = 'user_role'
+    ROLE_NAMES      = 'role_names'
+    USERS           = 'users'
+    PAGE_OBJ        = 'page_obj'
+    CATEGORIES      = 'categories'
+    PRODUCT         = 'product'
+    OFFERS          = 'offers'
+    REVIEWS         = 'reviews'
+    FILTERS         = 'filters'
+    SORT_OPTIONS    = 'sort_options'
+
 
 
 class UserQueryFields:
