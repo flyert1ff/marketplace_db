@@ -15,6 +15,7 @@
 <table class="table table-bordered bg-white shadow-sm mb-4">
     <thead class="table-light">
         <tr><th>Продавец</th><th>Рейтинг</th><th>Цена</th><th>Остаток</th></tr>
+        {% if user_role == role_names.CUSTOMER %}<th>Оформление</th>{% endif %}
     </thead>
     <tbody>
     {% for offer in offers %}
@@ -23,6 +24,21 @@
             <td>★ {{ offer.seller.rating }}</td>
             <td class="fw-bold">{{ offer.price }} ₽</td>
             <td>{{ offer.stock_quantity }} шт.</td>
+            {% if user_role == role_names.CUSTOMER %}
+<td>
+    {% if offer.stock_quantity > 0 %}
+    <form method="post" action="{% url 'order_create' offer.id %}" class="d-flex gap-1 align-items-center">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ offer.stock_quantity }}" class="form-control form-control-sm" style="width: 70px;">
+        <input type="text" name="promo_code" placeholder="Промокод" class="form-control form-control-sm" style="width: 110px;">
+        <button type="submit" class="btn btn-success btn-sm">Купить</button>
+    </form>
+    {% else %}
+    <span class="text-muted small">Нет в наличии</span>
+    {% endif %}
+</td>
+{% endif %}
+
         </tr>
     {% empty %}
         <tr><td colspan="4" class="text-muted">Предложений пока нет</td></tr>

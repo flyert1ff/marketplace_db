@@ -1,0 +1,32 @@
+{% extends "shop/base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h3 class="mb-3">История моих заказов</h3>
+{% for order in orders %}
+<div class="card shadow-sm mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+            <strong>Заказ №{{ order.id }}</strong>
+            <span class="text-muted small ms-2">{{ order.order_date|date:"d.m.Y H:i" }}</span>
+            {% if order.promocode %}
+            <span class="badge bg-info text-dark ms-2">{{ order.promocode.code }} (-{{ order.promocode.discount_percent }}%)</span>
+            {% endif %}
+        </div>
+        <div>
+            <span class="badge bg-secondary me-2">{{ order.get_status_display }}</span>
+            <strong class="text-primary">{{ order.total_amount }} ₽</strong>
+        </div>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for item in order.order_items.all %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span>{{ item.offer.product.name }} <small class="text-muted">({{ item.offer.seller.name }})</small></span>
+            <span>{{ item.quantity }} шт. × {{ item.price_at_purchase }} ₽</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<div class="alert alert-info">У вас пока нет заказов. Перейдите в <a href="{% url 'catalog' %}">каталог</a>!</div>
+{% endfor %}
+{% endblock %}

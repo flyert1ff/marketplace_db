@@ -12,6 +12,8 @@ class RoutePaths:
     USER_TOGGLE     = 'users/<int:user_id>/toggle/'
     CATALOG         = 'catalog/'
     PRODUCT_DETAIL  = 'products/<int:product_id>/'
+    ORDER_CREATE    = 'offers/<int:offer_id>/buy/'
+    MY_ORDERS       = 'my-orders/'
 
 
 class RouteNames:
@@ -25,6 +27,8 @@ class RouteNames:
     USER_TOGGLE     = 'user_toggle'
     CATALOG         = 'catalog'
     PRODUCT_DETAIL  = 'product_detail'
+    ORDER_CREATE    = 'order_create'
+    MY_ORDERS       = 'my_orders'
 
 
 class TemplatePaths:
@@ -38,7 +42,7 @@ class TemplatePaths:
     FORBIDDEN       = '403.html'
     CATALOG_LIST    = 'shop/catalog_list.html'
     PRODUCT_DETAIL  = 'shop/product_detail.html'
-
+    MY_ORDERS       = 'shop/my_orders.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
@@ -53,7 +57,7 @@ class ContextKeys:
     REVIEWS         = 'reviews'
     FILTERS         = 'filters'
     SORT_OPTIONS    = 'sort_options'
-
+    ORDERS          = 'orders'
 
 
 class UserQueryFields:
