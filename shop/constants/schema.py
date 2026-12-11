@@ -116,6 +116,7 @@ class ConstraintNames:
         UQ_ORDER_ITEM:              уникальность пары заказ-предложение
         CHK_REVIEW_RATING:          ограничение диапазона оценки в отзыве
         UQ_REVIEW_CUSTOMER_PRODUCT: уникальность отзыва покупателя на товар
+        CHK_PROMOCODE_USED_COUNT:   количество использованных промокодов
     """
 
     CHK_PROFILE_GENDER         = 'chk_profile_valid_gender'
@@ -131,7 +132,7 @@ class ConstraintNames:
     UQ_ORDER_ITEM              = 'uq_order_item_order_offer'
     CHK_REVIEW_RATING          = 'chk_review_rating_range'
     UQ_REVIEW_CUSTOMER_PRODUCT = 'uq_review_customer_product'
-
+    CHK_PROMOCODE_USED_COUNT   = 'chk_promocode_used_count'
 
 class IndexNames:
     """Определяет имена пользовательских индексов базы данных

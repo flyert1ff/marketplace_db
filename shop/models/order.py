@@ -43,6 +43,10 @@ class Promocode(models.Model):
     valid_until = models.DateTimeField(
         verbose_name=VerboseNames.VALID_UNTIL,
     )
+    used_count = models.IntegerField(
+        default=DefaultValues.ZERO_INT,
+        verbose_name=VerboseNames.USED_COUNT,
+    )
 
     class Meta:
         """Определяет параметры таблицы и ограничения промокодов"""
@@ -58,6 +62,10 @@ class Promocode(models.Model):
                 ),
                 name=ConstraintNames.CHK_PROMOCODE_DISCOUNT,
             ),
+            models.CheckConstraint(
+                condition=Q(used_count__gte=DomainBounds.USED_COUNT_MIN),
+                name=ConstraintNames.CHK_PROMOCODE_USED_COUNT,
+            )
         ]
 
     def __str__(self) -> str:

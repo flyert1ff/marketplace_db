@@ -73,6 +73,7 @@ class DomainBounds:
         STOCK_MIN:              минимально допустимый остаток товара
         QUANTITY_MIN_EXCLUSIVE: нижняя исключающая граница количества в позиции
         TOTAL_AMOUNT_MIN:       минимально допустимая сумма заказа
+        USED_COUNT_MIN:         минимальный счетчик использований
     """
 
     SELLER_RATING_MIN      = Decimal('0.00')
@@ -85,3 +86,4 @@ class DomainBounds:
     STOCK_MIN              = 0
     QUANTITY_MIN_EXCLUSIVE = 0
     TOTAL_AMOUNT_MIN       = Decimal('0.00')
+    USED_COUNT_MIN         = 0

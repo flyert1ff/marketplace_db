@@ -47,6 +47,7 @@ class VerboseNames:
     CREATED_AT        = 'Дата публикации'
     REVIEW            = 'Отзыв'
     USER_ACCOUNT      = 'Учетная запись'
+    USED_COUNT        = 'Количество использований'
 
 class PluralNames:
     """Определяет человекочитаемые названия сущностей во множественном числе"""
