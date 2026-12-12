@@ -67,3 +67,8 @@ class AuthRedirectConfig:
     LOGIN_URL           = 'login'
     LOGIN_REDIRECT_URL  = 'home'
     LOGOUT_REDIRECT_URL = 'login'
+
+class MessageTagConfig:
+    """Определяет соответствие уровней сообщений Django классам Bootstrap 5"""
+
+    ERROR_CLASS = 'danger'

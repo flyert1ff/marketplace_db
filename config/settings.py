@@ -10,12 +10,14 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from django.contrib.messages import constants as django_messages
+
 from pathlib import Path
 import os 
 import sys
 from dotenv import load_dotenv
 
-from config.constants import SessionConfig, AuthRedirectConfig
+from config.constants import SessionConfig, AuthRedirectConfig, MessageTagConfig
 
 from config.db import build_database_config
 
@@ -142,3 +144,7 @@ SESSION_COOKIE_AGE      = SessionConfig.SESSION_AGE_SEC
 LOGIN_URL               = AuthRedirectConfig.LOGIN_URL
 LOGIN_REDIRECT_URL      = AuthRedirectConfig.LOGIN_REDIRECT_URL
 LOGOUT_REDIRECT_URL     = AuthRedirectConfig.LOGOUT_REDIRECT_URL
+
+MESSAGE_TAGS = {
+    django_messages.ERROR: MessageTagConfig.ERROR_CLASS,
+}
