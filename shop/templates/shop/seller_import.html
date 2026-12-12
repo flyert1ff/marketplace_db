@@ -1,0 +1,97 @@
+{% extends "shop/base.html" %}
+{% block title %}Импорт данных{% endblock %}
+{% block content %}
+<h3 class="mb-3">Импорт торговых предложений</h3>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">1. Загрузка из CSV-файла</h5>
+                <p class="text-muted small">Колонки: <code>product_name, price, stock_quantity</code> (UTF-8).</p>
+                <a href="{% url 'seller_import_sample' %}" class="btn btn-outline-secondary btn-sm mb-3">
+                    Скачать тестовый CSV (с ошибками для проверки)
+                </a>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="source_type" value="csv">
+                    <div class="mb-3">
+                        <input type="file" name="csv_file" accept=".csv" class="form-control">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="strict_mode" id="strictCsv">
+                        <label class="form-check-label small" for="strictCsv">
+                            Строгий режим (откатить всю транзакцию при наличии ошибок)
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Загрузить CSV</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">2. Импорт из внешнего API (DummyJSON)</h5>
+                <p class="text-muted small">Загрузка 10 товаров из REST API с привязкой к выбранной категории справочника.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="source_type" value="api">
+                    <div class="mb-3">
+                        <label class="form-label small">Целевая категория справочника</label>
+                        <select name="category_id" class="form-select">
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="strict_mode" id="strictApi">
+                        <label class="form-check-label small" for="strictApi">
+                            Строгий режим (откатить всю транзакцию при наличии ошибок)
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm">Загрузить из API</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% if import_report %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Протокол загрузки данных</strong>
+        <div>
+            <span class="badge bg-secondary">Всего: {{ import_report.total }}</span>
+            <span class="badge bg-success">Создано: {{ import_report.created }}</span>
+            <span class="badge bg-info text-dark">Обновлено: {{ import_report.updated }}</span>
+            <span class="badge bg-danger">Отклонено: {{ import_report.rejected|length }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if import_report.rejected %}
+        <h6 class="text-danger mb-2">Перечень отклоненных записей:</h6>
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr><th>Строка №</th><th>Товар</th><th>Причина отклонения</th></tr>
+            </thead>
+            <tbody>
+            {% for row in import_report.rejected %}
+                <tr>
+                    <td>{{ row.row_number }}</td>
+                    <td>{{ row.item_name|default:"—" }}</td>
+                    <td class="text-danger">{{ row.reason }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-success mb-0">Все записи прошли проверку и загружены без ошибок.</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

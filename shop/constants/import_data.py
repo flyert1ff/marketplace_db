@@ -8,7 +8,11 @@ class ImportConfig:
 
     MAX_FILE_SIZE_BYTES    = 2 * 1024 * 1024
     ALLOWED_EXTENSION      = '.csv'
-    ENCODING               = 'utf-8-sig'
+    JSON_ENCODING          = 'utf-8'
+    API_HEADERS            = {
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36',
+        'Accept':     'application/json',
+    }
     CSV_DELIMITER          = ','
     CONTENT_TYPE_CSV       = 'text/csv; charset=utf-8'
     CONTENT_DISPOSITION    = 'Content-Disposition'
