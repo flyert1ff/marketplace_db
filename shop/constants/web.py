@@ -4,39 +4,45 @@
 class RoutePaths:
     """Определяет URL-пути веб-интерфейса приложения"""
 
-    HOME                = ''
-    LOGIN               = 'login/'
-    LOGOUT              = 'logout/'
-    PASSWORD_CHANGE     = 'password-change/'
-    USER_LIST           = 'users/'
-    USER_TOGGLE         = 'users/<int:user_id>/toggle/'
-    CATALOG             = 'catalog/'
-    PRODUCT_DETAIL      = 'products/<int:product_id>/'
-    ORDER_CREATE        = 'offers/<int:offer_id>/buy/'
-    MY_ORDERS           = 'my-orders/'
-    SELLER_OFFERS       = 'seller/offers/'
-    SELLER_OFFER_CREATE = 'seller/offers/create/'
-    SELLER_OFFER_EDIT   = 'seller/offers/<int:offer_id>/edit/'
-    SELLER_OFFER_DELETE = 'seller/offers/<int:offer_id>/delete/'
+    HOME                 = ''
+    LOGIN                = 'login/'
+    LOGOUT               = 'logout/'
+    PASSWORD_CHANGE      = 'password-change/'
+    USER_LIST            = 'users/'
+    USER_TOGGLE          = 'users/<int:user_id>/toggle/'
+    CATALOG              = 'catalog/'
+    PRODUCT_DETAIL       = 'products/<int:product_id>/'
+    ORDER_CREATE         = 'offers/<int:offer_id>/buy/'
+    MY_ORDERS            = 'my-orders/'
+    SELLER_OFFERS        = 'seller/offers/'
+    SELLER_OFFER_CREATE  = 'seller/offers/create/'
+    SELLER_OFFER_EDIT    = 'seller/offers/<int:offer_id>/edit/'
+    SELLER_OFFER_DELETE  = 'seller/offers/<int:offer_id>/delete/'
+    SELLER_IMPORT        = 'seller/import/'
+    SELLER_IMPORT_SAMPLE = 'seller/import/sample/'
+
 
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
 
-    HOME                = 'home'
-    LOGIN               = 'login'
-    LOGOUT              = 'logout'
-    PASSWORD_CHANGE     = 'password_change'
-    USER_LIST           = 'user_list'
-    USER_TOGGLE         = 'user_toggle'
-    CATALOG             = 'catalog'
-    PRODUCT_DETAIL      = 'product_detail'
-    ORDER_CREATE        = 'order_create'
-    MY_ORDERS           = 'my_orders'
-    SELLER_OFFERS       = 'seller_offers'
-    SELLER_OFFER_CREATE = 'seller_offer_create'
-    SELLER_OFFER_EDIT   = 'seller_offer_edit'
-    SELLER_OFFER_DELETE = 'seller_offer_delete'
+    HOME                 = 'home'
+    LOGIN                = 'login'
+    LOGOUT               = 'logout'
+    PASSWORD_CHANGE      = 'password_change'
+    USER_LIST            = 'user_list'
+    USER_TOGGLE          = 'user_toggle'
+    CATALOG              = 'catalog'
+    PRODUCT_DETAIL       = 'product_detail'
+    ORDER_CREATE         = 'order_create'
+    MY_ORDERS            = 'my_orders'
+    SELLER_OFFERS        = 'seller_offers'
+    SELLER_OFFER_CREATE  = 'seller_offer_create'
+    SELLER_OFFER_EDIT    = 'seller_offer_edit'
+    SELLER_OFFER_DELETE  = 'seller_offer_delete'
+    SELLER_IMPORT        = 'seller_import'
+    SELLER_IMPORT_SAMPLE = 'seller_import_sample'
+
 
 
 class TemplatePaths:
@@ -53,6 +59,7 @@ class TemplatePaths:
     MY_ORDERS       = 'shop/my_orders.html'
     SELLER_OFFERS   = 'shop/seller_offers.html'
     OFFER_FORM      = 'shop/offer_form.html'
+    SELLER_IMPORT   = 'shop/seller_import.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
@@ -72,7 +79,7 @@ class ContextKeys:
     PAGE_TITLE      = 'page_title'
     OFFER           = 'offer'
     SEARCH_QUERY    = 'search_query'
-
+    IMPORT_REPORT   = 'import_report'
 
 
 class UserQueryFields:
