@@ -4,31 +4,39 @@
 class RoutePaths:
     """Определяет URL-пути веб-интерфейса приложения"""
 
-    HOME            = ''
-    LOGIN           = 'login/'
-    LOGOUT          = 'logout/'
-    PASSWORD_CHANGE = 'password-change/'
-    USER_LIST       = 'users/'
-    USER_TOGGLE     = 'users/<int:user_id>/toggle/'
-    CATALOG         = 'catalog/'
-    PRODUCT_DETAIL  = 'products/<int:product_id>/'
-    ORDER_CREATE    = 'offers/<int:offer_id>/buy/'
-    MY_ORDERS       = 'my-orders/'
+    HOME                = ''
+    LOGIN               = 'login/'
+    LOGOUT              = 'logout/'
+    PASSWORD_CHANGE     = 'password-change/'
+    USER_LIST           = 'users/'
+    USER_TOGGLE         = 'users/<int:user_id>/toggle/'
+    CATALOG             = 'catalog/'
+    PRODUCT_DETAIL      = 'products/<int:product_id>/'
+    ORDER_CREATE        = 'offers/<int:offer_id>/buy/'
+    MY_ORDERS           = 'my-orders/'
+    SELLER_OFFERS       = 'seller/offers/'
+    SELLER_OFFER_CREATE = 'seller/offers/create/'
+    SELLER_OFFER_EDIT   = 'seller/offers/<int:offer_id>/edit/'
+    SELLER_OFFER_DELETE = 'seller/offers/<int:offer_id>/delete/'
 
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
 
-    HOME            = 'home'
-    LOGIN           = 'login'
-    LOGOUT          = 'logout'
-    PASSWORD_CHANGE = 'password_change'
-    USER_LIST       = 'user_list'
-    USER_TOGGLE     = 'user_toggle'
-    CATALOG         = 'catalog'
-    PRODUCT_DETAIL  = 'product_detail'
-    ORDER_CREATE    = 'order_create'
-    MY_ORDERS       = 'my_orders'
+    HOME                = 'home'
+    LOGIN               = 'login'
+    LOGOUT              = 'logout'
+    PASSWORD_CHANGE     = 'password_change'
+    USER_LIST           = 'user_list'
+    USER_TOGGLE         = 'user_toggle'
+    CATALOG             = 'catalog'
+    PRODUCT_DETAIL      = 'product_detail'
+    ORDER_CREATE        = 'order_create'
+    MY_ORDERS           = 'my_orders'
+    SELLER_OFFERS       = 'seller_offers'
+    SELLER_OFFER_CREATE = 'seller_offer_create'
+    SELLER_OFFER_EDIT   = 'seller_offer_edit'
+    SELLER_OFFER_DELETE = 'seller_offer_delete'
 
 
 class TemplatePaths:
@@ -43,6 +51,8 @@ class TemplatePaths:
     CATALOG_LIST    = 'shop/catalog_list.html'
     PRODUCT_DETAIL  = 'shop/product_detail.html'
     MY_ORDERS       = 'shop/my_orders.html'
+    SELLER_OFFERS   = 'shop/seller_offers.html'
+    OFFER_FORM      = 'shop/offer_form.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
@@ -58,6 +68,11 @@ class ContextKeys:
     FILTERS         = 'filters'
     SORT_OPTIONS    = 'sort_options'
     ORDERS          = 'orders'
+    FORM            = 'form'
+    PAGE_TITLE      = 'page_title'
+    OFFER           = 'offer'
+    SEARCH_QUERY    = 'search_query'
+
 
 
 class UserQueryFields:
