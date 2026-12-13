@@ -1,0 +1,70 @@
+{% extends "shop/base.html" %}
+{% block title %}Аналитические отчеты{% endblock %}
+{% block content %}
+<h3 class="mb-3">Аналитические отчеты и выгрузка данных</h3>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+    {% for key, meta in report_list %}
+    <a href="?report={{ key }}"
+       class="btn btn-sm {% if key == active_report_key %}btn-dark{% else %}btn-outline-dark{% endif %}">
+        {{ meta.title }}
+    </a>
+    {% endfor %}
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-4">
+    <input type="hidden" name="report" value="{{ active_report_key }}">
+    <div class="row g-3 align-items-end">
+        {% if report_params.uses_dates %}
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Дата с</label>
+            <input type="date" name="date_from" value="{{ report_params.date_from }}" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Дата по</label>
+            <input type="date" name="date_to" value="{{ report_params.date_to }}" class="form-control form-control-sm">
+        </div>
+        {% endif %}
+        <div class="col-md-3">
+            <label class="form-label small mb-1">{{ report_params.threshold_label }}</label>
+            <input type="number" name="threshold" min="0" value="{{ report_params.threshold }}" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" name="export" value="html" class="btn btn-primary btn-sm">Сформировать</button>
+            <button type="submit" name="export" value="csv" class="btn btn-outline-success btn-sm">CSV</button>
+            <button type="submit" name="export" value="pdf" class="btn btn-outline-danger btn-sm">PDF</button>
+        </div>
+    </div>
+</form>
+
+{% if report_data %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>{{ report_data.title }}</strong>
+        <span class="text-muted small">Найдено строк: {{ report_data.rows|length }} | {{ report_data.params_summary }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm table-striped table-bordered mb-0">
+            <thead class="table-dark">
+                <tr>
+                    {% for col in report_data.columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in report_data.rows %}
+                <tr>
+                    {% for val in row %}
+                    <td>{{ val }}</td>
+                    {% endfor %}
+                </tr>
+            {% empty %}
+                <tr><td colspan="{{ report_data.columns|length }}" class="text-center text-muted py-3">Данных по заданным параметрам нет</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
