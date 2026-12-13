@@ -16,6 +16,7 @@ class TableNames:
         ORDER_INFO:        таблица заказов
         ORDER_ITEM:        таблица позиций заказов
         REVIEW:            таблица отзывов покупателей
+        BACKUP_LOG:        таблица логов отката
     """
 
     CATEGORY          = 'category'
@@ -29,6 +30,7 @@ class TableNames:
     ORDER_INFO        = 'order_info'
     ORDER_ITEM        = 'order_item'
     REVIEW            = 'review'
+    BACKUP_LOG        = 'backup_log'
 
 
 class FieldNames:
@@ -73,6 +75,7 @@ class RelatedNames:
         REVIEWS:            обратная связь для отзывов
         CUSTOMER_ACCOUNT    обратная связь для аккаунта клиента
         SELLER_ACCOUNT      обратная связь для аккаунта продавца
+        BACKUP_LOGS         обратная связь для логов отката
     """
 
     SUBCATEGORIES    = 'subcategories'
@@ -85,6 +88,7 @@ class RelatedNames:
     REVIEWS          = 'reviews'
     CUSTOMER_ACCOUNT = 'customer_account'
     SELLER_ACCOUNT   = 'seller_account'
+    BACKUP_LOGS      = 'backup_logs'
 
 
 class ModelRefs:
@@ -117,6 +121,10 @@ class ConstraintNames:
         CHK_REVIEW_RATING:          ограничение диапазона оценки в отзыве
         UQ_REVIEW_CUSTOMER_PRODUCT: уникальность отзыва покупателя на товар
         CHK_PROMOCODE_USED_COUNT:   количество использованных промокодов
+        CHK_BACKUP_TRIGGER:         ограничение на допустимый тип запуска 
+        CHK_BACKUP_STATUS:          ограничение на допустимый статус  
+        CHK_BACKUP_SIZE:            ограничение на допустимый размер   
+
     """
 
     CHK_PROFILE_GENDER         = 'chk_profile_valid_gender'
@@ -133,6 +141,10 @@ class ConstraintNames:
     CHK_REVIEW_RATING          = 'chk_review_rating_range'
     UQ_REVIEW_CUSTOMER_PRODUCT = 'uq_review_customer_product'
     CHK_PROMOCODE_USED_COUNT   = 'chk_promocode_used_count'
+    CHK_BACKUP_TRIGGER         = 'chk_backup_valid_trigger'
+    CHK_BACKUP_STATUS          = 'chk_backup_valid_status'
+    CHK_BACKUP_SIZE            = 'chk_backup_size_non_negative'
+
 
 class IndexNames:
     """Определяет имена пользовательских индексов базы данных

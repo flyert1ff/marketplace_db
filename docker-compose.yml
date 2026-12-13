@@ -14,6 +14,22 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+  sftp:
+      image: atmoz/sftp:alpine
+      container_name: marketplace_sftp
+      restart: unless-stopped
+      command: "${SFTP_USER}:${SFTP_PASSWORD}:::backups"
+      ports:
+        - "${SFTP_PORT:-2222}:22"
+      volumes:
+        - sftp_data:/home/${SFTP_USER}
+      healthcheck:
+        test: ["CMD-SHELL", "ps | grep -q '[s]shd'"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+
 
 volumes:
   postgres_data:
+  sftp_data:

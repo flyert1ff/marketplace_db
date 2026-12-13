@@ -16,6 +16,7 @@ class FieldLengths:
         NAME_SHORT:   длина коротких имен (имя, фамилия)
         NAME_MEDIUM:  длина средних наименований (категория, продавец)
         NAME_LONG:    длина полных наименований (товар)
+        BACKUP_ENUM:  длина отката
     """
 
     GENDER       = 1
@@ -27,7 +28,7 @@ class FieldLengths:
     NAME_SHORT   = 100
     NAME_MEDIUM  = 150
     NAME_LONG    = 255
-
+    BACKUP_ENUM  = 20
 
 class DecimalConfig:
     """Определяет параметры точности десятичных чисел (Decimal)
@@ -74,6 +75,7 @@ class DomainBounds:
         QUANTITY_MIN_EXCLUSIVE: нижняя исключающая граница количества в позиции
         TOTAL_AMOUNT_MIN:       минимально допустимая сумма заказа
         USED_COUNT_MIN:         минимальный счетчик использований
+        FILE_SIZE_MIN:          минимальный размер файла
     """
 
     SELLER_RATING_MIN      = Decimal('0.00')
@@ -87,3 +89,4 @@ class DomainBounds:
     QUANTITY_MIN_EXCLUSIVE = 0
     TOTAL_AMOUNT_MIN       = Decimal('0.00')
     USED_COUNT_MIN         = 0
+    FILE_SIZE_MIN          = 0

@@ -5,6 +5,7 @@ from shop.models.customer import Customer, CustomerProfile
 from shop.models.order import OrderInfo, OrderItem, Promocode
 from shop.models.review import Review
 from shop.models.seller import ProductOffer, Seller, SellerRequisites
+from shop.models.backup import BackupLog
 
 __all__ = [
     'Category',
@@ -18,4 +19,5 @@ __all__ = [
     'OrderInfo',
     'OrderItem',
     'Review',
+    'BackupLog',
 ]
