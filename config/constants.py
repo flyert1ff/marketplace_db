@@ -72,3 +72,8 @@ class MessageTagConfig:
     """Определяет соответствие уровней сообщений Django классам Bootstrap 5"""
 
     ERROR_CLASS = 'danger'
+
+class StaticConfig:
+    """Определяет имя каталога для сборки статических файлов"""
+
+    STATIC_ROOT_DIR = 'staticfiles'

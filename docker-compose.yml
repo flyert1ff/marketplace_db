@@ -14,21 +14,72 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-  sftp:
-      image: atmoz/sftp:alpine
-      container_name: marketplace_sftp
-      restart: unless-stopped
-      command: "${SFTP_USER}:${SFTP_PASSWORD}:::backups"
-      ports:
-        - "${SFTP_PORT:-2222}:22"
-      volumes:
-        - sftp_data:/home/${SFTP_USER}
-      healthcheck:
-        test: ["CMD-SHELL", "ps | grep -q '[s]shd'"]
-        interval: 5s
-        timeout: 5s
-        retries: 5
 
+  sftp:
+    image: atmoz/sftp:alpine
+    container_name: marketplace_sftp
+    restart: unless-stopped
+    command: "${SFTP_USER}:${SFTP_PASSWORD}:::backups"
+    ports:
+      - "${SFTP_PORT:-2222}:22"
+    volumes:
+      - sftp_data:/home/${SFTP_USER}
+    healthcheck:
+      test: ["CMD-SHELL", "ps | grep -q '[s]shd'"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: marketplace_web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      SFTP_HOST: sftp
+      SFTP_PORT: 22
+    ports:
+      - "8000:8000"
+    command: ["/app/scripts/docker_start_web.sh", "gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2"]
+    depends_on:
+      db:
+        condition: service_healthy
+      sftp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/login/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backup:
+    build: .
+    container_name: marketplace_backup_scheduler
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      SFTP_HOST: sftp
+      SFTP_PORT: 22
+    command: ["python", "manage.py", "run_backup_scheduler"]
+    depends_on:
+      db:
+        condition: service_healthy
+      sftp:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, sys; sys.exit(0 if any('run_backup_scheduler' in p.read_text(errors='ignore') for p in pathlib.Path('/proc').glob('[0-9]*/cmdline')) else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
 volumes:
   postgres_data:
