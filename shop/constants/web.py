@@ -20,7 +20,7 @@ class RoutePaths:
     SELLER_OFFER_DELETE  = 'seller/offers/<int:offer_id>/delete/'
     SELLER_IMPORT        = 'seller/import/'
     SELLER_IMPORT_SAMPLE = 'seller/import/sample/'
-
+    REPORTS              = 'reports/'
 
 
 class RouteNames:
@@ -42,7 +42,7 @@ class RouteNames:
     SELLER_OFFER_DELETE  = 'seller_offer_delete'
     SELLER_IMPORT        = 'seller_import'
     SELLER_IMPORT_SAMPLE = 'seller_import_sample'
-
+    REPORTS              = 'reports'
 
 
 class TemplatePaths:
@@ -60,26 +60,32 @@ class TemplatePaths:
     SELLER_OFFERS   = 'shop/seller_offers.html'
     OFFER_FORM      = 'shop/offer_form.html'
     SELLER_IMPORT   = 'shop/seller_import.html'
+    REPORTS         = 'shop/reports.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
 
-    USER_ROLE       = 'user_role'
-    ROLE_NAMES      = 'role_names'
-    USERS           = 'users'
-    PAGE_OBJ        = 'page_obj'
-    CATEGORIES      = 'categories'
-    PRODUCT         = 'product'
-    OFFERS          = 'offers'
-    REVIEWS         = 'reviews'
-    FILTERS         = 'filters'
-    SORT_OPTIONS    = 'sort_options'
-    ORDERS          = 'orders'
-    FORM            = 'form'
-    PAGE_TITLE      = 'page_title'
-    OFFER           = 'offer'
-    SEARCH_QUERY    = 'search_query'
-    IMPORT_REPORT   = 'import_report'
+    USER_ROLE         = 'user_role'
+    ROLE_NAMES        = 'role_names'
+    USERS             = 'users'
+    PAGE_OBJ          = 'page_obj'
+    CATEGORIES        = 'categories'
+    PRODUCT           = 'product'
+    OFFERS            = 'offers'
+    REVIEWS           = 'reviews'
+    FILTERS           = 'filters'
+    SORT_OPTIONS      = 'sort_options'
+    ORDERS            = 'orders'
+    FORM              = 'form'
+    PAGE_TITLE        = 'page_title'
+    OFFER             = 'offer'
+    SEARCH_QUERY      = 'search_query'
+    IMPORT_REPORT     = 'import_report'
+    REPORT_LIST       = 'report_list'
+    ACTIVE_REPORT_KEY = 'active_report_key'
+    REPORT_DATA       = 'report_data'
+    REPORT_PARAMS     = 'report_params'
+
 
 
 class UserQueryFields:
