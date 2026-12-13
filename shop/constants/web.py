@@ -21,7 +21,8 @@ class RoutePaths:
     SELLER_IMPORT        = 'seller/import/'
     SELLER_IMPORT_SAMPLE = 'seller/import/sample/'
     REPORTS              = 'reports/'
-
+    BACKUPS              = 'backups/'
+    BACKUP_RUN           = 'backups/run/'
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
@@ -43,6 +44,8 @@ class RouteNames:
     SELLER_IMPORT        = 'seller_import'
     SELLER_IMPORT_SAMPLE = 'seller_import_sample'
     REPORTS              = 'reports'
+    BACKUPS              = 'backups'
+    BACKUP_RUN           = 'backup_run'
 
 
 class TemplatePaths:
@@ -61,30 +64,33 @@ class TemplatePaths:
     OFFER_FORM      = 'shop/offer_form.html'
     SELLER_IMPORT   = 'shop/seller_import.html'
     REPORTS         = 'shop/reports.html'
+    BACKUPS         = 'shop/backups.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
 
-    USER_ROLE         = 'user_role'
-    ROLE_NAMES        = 'role_names'
-    USERS             = 'users'
-    PAGE_OBJ          = 'page_obj'
-    CATEGORIES        = 'categories'
-    PRODUCT           = 'product'
-    OFFERS            = 'offers'
-    REVIEWS           = 'reviews'
-    FILTERS           = 'filters'
-    SORT_OPTIONS      = 'sort_options'
-    ORDERS            = 'orders'
-    FORM              = 'form'
-    PAGE_TITLE        = 'page_title'
-    OFFER             = 'offer'
-    SEARCH_QUERY      = 'search_query'
-    IMPORT_REPORT     = 'import_report'
-    REPORT_LIST       = 'report_list'
-    ACTIVE_REPORT_KEY = 'active_report_key'
-    REPORT_DATA       = 'report_data'
-    REPORT_PARAMS     = 'report_params'
+    USER_ROLE            = 'user_role'
+    ROLE_NAMES           = 'role_names'
+    USERS                = 'users'
+    PAGE_OBJ             = 'page_obj'
+    CATEGORIES           = 'categories'
+    PRODUCT              = 'product'
+    OFFERS               = 'offers'
+    REVIEWS              = 'reviews'
+    FILTERS              = 'filters'
+    SORT_OPTIONS         = 'sort_options'
+    ORDERS               = 'orders'
+    FORM                 = 'form'
+    PAGE_TITLE           = 'page_title'
+    OFFER                = 'offer'
+    SEARCH_QUERY         = 'search_query'
+    IMPORT_REPORT        = 'import_report'
+    REPORT_LIST          = 'report_list'
+    ACTIVE_REPORT_KEY    = 'active_report_key'
+    REPORT_DATA          = 'report_data'
+    REPORT_PARAMS        = 'report_params'
+    BACKUP_LOGS          = 'backup_logs'
+    BACKUP_FAILED_EXISTS = 'backup_failed_exists'
 
 
 

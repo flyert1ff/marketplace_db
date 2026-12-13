@@ -48,6 +48,13 @@ class VerboseNames:
     REVIEW            = 'Отзыв'
     USER_ACCOUNT      = 'Учетная запись'
     USED_COUNT        = 'Количество использований'
+    FILENAME          = 'Имя файла'
+    FILE_SIZE         = 'Размер (байт)'
+    TRIGGER_TYPE      = 'Тип запуска'
+    INITIATED_BY      = 'Инициатор'
+    ERROR_MESSAGE     = 'Текст ошибки'
+    BACKUP_LOG        = 'Запись резервного копирования'
+
 
 class PluralNames:
     """Определяет человекочитаемые названия сущностей во множественном числе"""
@@ -63,6 +70,7 @@ class PluralNames:
     ORDER_INFOS       = 'Заказы'
     ORDER_ITEMS       = 'Позиции заказов'
     REVIEWS           = 'Отзывы'
+    BACKUP_LOGS       = 'Журнал резервного копирования'
 
 
 class DisplayTemplates:
@@ -76,3 +84,4 @@ class DisplayTemplates:
     ORDER_INFO         = 'Заказ №{pk} ({status})'
     ORDER_ITEM         = 'Заказ №{order_id} | {product_name} x{quantity}'
     REVIEW             = 'Отзыв на {product_name} ({rating}/{max_rating})'
+    BACKUP_LOG         = '{filename} [{status}]'
