@@ -17,7 +17,10 @@ import os
 import sys
 from dotenv import load_dotenv
 
-from config.constants import SessionConfig, AuthRedirectConfig, MessageTagConfig
+from config.constants import (
+    SessionConfig, AuthRedirectConfig,
+    MessageTagConfig, StaticConfig
+)
 
 from config.db import build_database_config
 
@@ -59,6 +62,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'shop.middleware.ActiveUserMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -148,3 +152,5 @@ LOGOUT_REDIRECT_URL     = AuthRedirectConfig.LOGOUT_REDIRECT_URL
 MESSAGE_TAGS = {
     django_messages.ERROR: MessageTagConfig.ERROR_CLASS,
 }
+
+STATIC_ROOT = BASE_DIR / StaticConfig.STATIC_ROOT_DIR
