@@ -32,6 +32,7 @@
                 {% endif %}
                 {% if user_role == role_names.ADMIN %}
                 <li class="nav-item"><a class="nav-link" href="{% url 'user_list' %}">Пользователи</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'backups' %}">Резервные копии</a></li>
                 {% endif %}
             </ul>
             <div class="d-flex align-items-center gap-3 text-white">

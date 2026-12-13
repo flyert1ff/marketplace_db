@@ -22,7 +22,7 @@ services:
       ports:
         - "${SFTP_PORT:-2222}:22"
       volumes:
-        - sftp_data:/home/${SFTP_USER}/backups
+        - sftp_data:/home/${SFTP_USER}
       healthcheck:
         test: ["CMD-SHELL", "ps | grep -q '[s]shd'"]
         interval: 5s
