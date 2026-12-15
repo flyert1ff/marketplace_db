@@ -1,4 +1,4 @@
-"""Содержит сервис наполнения базы данных правдоподобными тестовыми записями"""
+"""Содержит сервис наполнения базы данных реалистичными тестовыми записями"""
 
 import random
 from datetime import timedelta
@@ -9,9 +9,10 @@ from django.utils import timezone
 from faker import Faker
 
 from shop.constants.choices import GenderChoices, OrderStatusChoices
-from shop.constants.domain import DomainBounds
+from shop.constants.domain import DefaultValues, DomainBounds
 from shop.constants.seeding import (
     SeedBounds,
+    SeedCatalogData,
     SeedCounts,
     SeedFields,
     SeedFormats,
@@ -32,7 +33,7 @@ from shop.models import (
 
 
 class DatabaseSeeder:
-    """Инкапсулирует изолированную логику генерации тестовых данных через Faker
+    """Инкапсулирует изолированную логику генерации тестовых данных
 
     Attributes:
         _faker: экземпляр генератора Faker для русской локали
@@ -52,12 +53,12 @@ class DatabaseSeeder:
         if OrderInfo.objects.exists():
             return None
 
-        categories = self._seed_categories()
-        products   = self._seed_products(categories)
-        sellers    = self._seed_sellers()
-        offers     = self._seed_offers(products, sellers)
-        customers  = self._seed_customers()
-        promocodes = self._seed_promocodes()
+        child_categories = self._seed_categories()
+        products         = self._seed_products(child_categories)
+        sellers          = self._seed_sellers()
+        offers           = self._seed_offers(products, sellers)
+        customers        = self._seed_customers()
+        promocodes       = self._seed_promocodes()
         orders_cnt, items_cnt = self._seed_orders(customers, offers, promocodes)
         reviews_cnt           = self._seed_reviews(customers, products)
         return orders_cnt, items_cnt, reviews_cnt
@@ -72,48 +73,48 @@ class DatabaseSeeder:
         return timezone.now() - timedelta(seconds=seconds_offset)
 
     def _seed_categories(self) -> list[Category]:
-        """Создает двухуровневую иерархию категорий товаров
+        """Создает двухуровневую иерархию реалистичных категорий товаров
 
         Returns:
-            список всех созданных категорий
+            список созданных дочерних категорий
         """
         roots = [
-            Category(name=SeedFormats.UNIQUE_TITLE.format(title=self._faker.word().capitalize(), index=i))
-            for i in range(1, SeedCounts.ROOT_CATEGORIES + 1)
+            Category(name=root_name)
+            for root_name in SeedCatalogData.CATEGORY_TREE
         ]
         created_roots = Category.objects.bulk_create(roots)
+        root_map      = {cat.name: cat for cat in created_roots}
 
-        children = [
-            Category(
-                parent=random.choice(created_roots),
-                name=SeedFormats.UNIQUE_TITLE.format(title=self._faker.word().capitalize(), index=i),
-            )
-            for i in range(SeedCounts.ROOT_CATEGORIES + 1, SeedCounts.ROOT_CATEGORIES + SeedCounts.CHILD_CATEGORIES + 1)
-        ]
-        created_children = Category.objects.bulk_create(children)
-        return created_roots + created_children
+        children: list[Category] = []
+        for root_name, sub_names in SeedCatalogData.CATEGORY_TREE.items():
+            parent_obj = root_map[root_name]
+            for sub_name in sub_names:
+                children.append(Category(parent=parent_obj, name=sub_name))
+
+        return Category.objects.bulk_create(children)
 
     def _seed_products(self, categories: list[Category]) -> list[Product]:
-        """Создает карточки товаров, привязанные к категориям
+        """Создает карточки товаров строго в соответствующих им категориях
 
         Args:
-            categories: список доступных категорий
+            categories: список дочерних категорий
 
         Returns:
             список созданных товаров
         """
-        products = [
-            Product(
-                category=random.choice(categories),
-                name=SeedFormats.UNIQUE_TITLE.format(title=self._faker.catch_phrase(), index=i),
-                description=self._faker.text(),
-            )
-            for i in range(1, SeedCounts.PRODUCTS + 1)
-        ]
+        products: list[Product] = []
+        for cat in categories:
+            base_titles = SeedCatalogData.PRODUCT_TEMPLATES.get(cat.name, ())
+            for base_title in base_titles:
+                for variant in SeedCatalogData.PRODUCT_VARIANTS:
+                    title = SeedFormats.PRODUCT_TITLE.format(base=base_title, variant=variant)
+                    desc  = SeedFormats.PRODUCT_DESC.format(category=cat.name, title=title)
+                    products.append(Product(category=cat, name=title, description=desc))
+
         return Product.objects.bulk_create(products, batch_size=SeedCounts.BATCH_SIZE)
 
     def _seed_sellers(self) -> list[Seller]:
-        """Создает продавцов и связанные с ними реквизиты (1:1)
+        """Создает продавцов с реалистичными названиями и их реквизиты (1:1)
 
 
         Returns:
@@ -121,13 +122,13 @@ class DatabaseSeeder:
         """
         sellers = [
             Seller(
-                name=SeedFormats.UNIQUE_TITLE.format(title=self._faker.company(), index=i),
-                contact_email=SeedFormats.SELLER_EMAIL.format(index=i),
+                name=shop_name,
+                contact_email=SeedFormats.SELLER_EMAIL.format(index=idx),
                 rating=(
                     Decimal(random.randint(*SeedBounds.SELLER_RATING_TENTHS)) / SeedFormats.TEN_DECIMAL
                 ),
             )
-            for i in range(1, SeedCounts.SELLERS + 1)
+            for idx, shop_name in enumerate(SeedCatalogData.SHOP_NAMES, start=1)
         ]
         created_sellers = Seller.objects.bulk_create(sellers)
 
@@ -256,9 +257,9 @@ class DatabaseSeeder:
                 offers,
                 k=random.randint(SeedCounts.MIN_ORDER_ITEMS, SeedCounts.MAX_ORDER_ITEMS),
             )
-            subtotal = Decimal('0.00')
+            subtotal = DefaultValues.DECIMAL_ZERO
             for offer in chosen_offers:
-                qty      = random.randint(SeedCounts.MIN_ITEM_QTY, SeedCounts.MAX_ITEM_QTY)
+                qty       = random.randint(SeedCounts.MIN_ITEM_QTY, SeedCounts.MAX_ITEM_QTY)
                 subtotal += offer.price * qty
                 items.append(
                     OrderItem(
@@ -285,7 +286,7 @@ class DatabaseSeeder:
         return len(created_orders), len(items)
 
     def _seed_reviews(self, customers: list[Customer], products: list[Product]) -> int:
-        """Создает уникальные отзывы покупателей на товары
+        """Создает уникальные отзывы покупателей с тональностью под выставленную оценку
 
         Args:
             customers: список покупателей
@@ -305,18 +306,29 @@ class DatabaseSeeder:
                 continue
 
             pairs.add(key)
+            rating = random.randint(DomainBounds.REVIEW_RATING_MIN, DomainBounds.REVIEW_RATING_MAX)
+            if random.random() >= SeedBounds.COMMENT_CHANCE:
+                comment = DefaultValues.EMPTY_STRING
+            elif rating >= SeedBounds.POSITIVE_RATING_MIN:
+                comment = random.choice(SeedCatalogData.POSITIVE_REVIEWS)
+            elif rating == SeedBounds.NEUTRAL_RATING:
+                comment = random.choice(SeedCatalogData.NEUTRAL_REVIEWS)
+            else:
+                comment = random.choice(SeedCatalogData.NEGATIVE_REVIEWS)
+
             reviews.append(
                 Review(
                     customer=customer,
                     product=product,
-                    rating=random.randint(DomainBounds.REVIEW_RATING_MIN, DomainBounds.REVIEW_RATING_MAX),
-                    comment=self._faker.sentence() if random.random() < SeedBounds.COMMENT_CHANCE else '',
+                    rating=rating,
+                    comment=comment,
                 )
             )
 
         created_reviews = Review.objects.bulk_create(reviews, batch_size=SeedCounts.BATCH_SIZE)
         for review in created_reviews:
             review.created_at = self._random_past_datetime()
+
 
         Review.objects.bulk_update(
             created_reviews,
