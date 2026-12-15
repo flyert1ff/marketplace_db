@@ -1,14 +1,144 @@
 {% extends "shop/base.html" %}
-{% block title %}Главная{% endblock %}
-
+{% block title %}Главная панель{% endblock %}
 {% block content %}
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h3>Добро пожаловать, {{ user.username }}!</h3>
-        <p class="text-muted">Текущая роль в системе: <strong>{{ user_role }}</strong></p>
-        {% if user_role == role_names.ADMIN %}
-        <a href="{% url 'user_list' %}" class="btn btn-outline-primary">Управление пользователями</a>
-        {% endif %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h3 class="mb-1">Добро пожаловать, {{ user.username }}!</h3>
+            <p class="text-muted mb-0">
+                Ваша роль: <span class="badge bg-primary">{{ user_role|default:"Без роли" }}</span>
+            </p>
+        </div>
+        <a href="{% url 'catalog' %}" class="btn btn-primary">
+            <i class="bi bi-grid me-1"></i>Открыть каталог
+        </a>
     </div>
 </div>
+
+{% if user_role == role_names.ADMIN %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-box me-1"></i>Товаров в каталоге</div>
+                <div class="fs-3 fw-bold">{{ stats.products_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-cart-check me-1"></i>Всего заказов</div>
+                <div class="fs-3 fw-bold">{{ stats.orders_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-info border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-cash-stack me-1"></i>Оборот (без отмен)</div>
+                <div class="fs-4 fw-bold">{{ stats.total_revenue }} ₽</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start {% if stats.backup_ok %}border-success{% else %}border-warning{% endif %} border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-hdd-network me-1"></i>Статус бэкапа (SFTP)</div>
+                {% if stats.backup_ok == True %}
+                <div class="fs-5 fw-bold text-success">Актуален</div>
+                {% elif stats.backup_ok == False %}
+                <div class="fs-5 fw-bold text-danger">Ошибка сбоя</div>
+                {% else %}
+                <div class="fs-5 fw-bold text-warning">Не выполнялся</div>
+                {% endif %}
+                <div class="small text-muted">Активных юзеров: {{ stats.active_users }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'reports' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-graph-up me-1"></i>Аналитические отчеты</a>
+    <a href="{% url 'admin_catalog' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-tags me-1"></i>Справочники</a>
+    <a href="{% url 'promocodes' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-percent me-1"></i>Промокоды</a>
+    <a href="{% url 'user_list' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-people me-1"></i>Пользователи</a>
+    <a href="{% url 'backups' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-hdd-network me-1"></i>Резервные копии</a>
+</div>
+
+
+{% elif user_role == role_names.SELLER %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-box-seam me-1"></i>Моих предложений</div>
+                <div class="fs-3 fw-bold">{{ stats.offers_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-secondary border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-boxes me-1"></i>Остаток на складе</div>
+                <div class="fs-3 fw-bold">{{ stats.total_stock }} шт.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-currency-dollar me-1"></i>Выручка магазина</div>
+                <div class="fs-4 fw-bold">{{ stats.seller_revenue }} ₽</div>
+                <div class="small text-muted">Продано: {{ stats.sold_items }} шт.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-start border-warning border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-star-fill text-warning me-1"></i>Рейтинг магазина</div>
+                <div class="fs-3 fw-bold">{{ stats.seller_rating }} / 5.00</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'seller_offers' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-box-seam me-1"></i>Мои предложения</a>
+    <a href="{% url 'seller_offer_new_product' %}" class="btn btn-success btn-sm"><i class="bi bi-plus-circle me-1"></i>Новый товар и предложение</a>
+    <a href="{% url 'seller_import' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-upload me-1"></i>Импорт CSV / API</a>
+    <a href="{% url 'reports' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-graph-up me-1"></i>Отчеты</a>
+</div>
+
+{% elif user_role == role_names.CUSTOMER %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-bag-check me-1"></i>Оформлено заказов</div>
+                <div class="fs-3 fw-bold">{{ stats.my_orders_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-wallet2 me-1"></i>Сумма всех покупок</div>
+                <div class="fs-4 fw-bold">{{ stats.my_spent }} ₽</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-start border-warning border-4">
+            <div class="card-body">
+                <div class="text-muted small mb-1"><i class="bi bi-chat-square-quote me-1"></i>Оставлено отзывов</div>
+                <div class="fs-3 fw-bold">{{ stats.my_reviews_count }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a href="{% url 'catalog' %}" class="btn btn-primary btn-sm"><i class="bi bi-cart me-1"></i>Выбрать товары</a>
+    <a href="{% url 'my_orders' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-clock-history me-1"></i>История заказов</a>
+</div>
+{% endif %}
 {% endblock %}
