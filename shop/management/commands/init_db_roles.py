@@ -102,3 +102,6 @@ class Command(BaseCommand):
         cursor.execute(sql.SQL(RoleSqlTemplates.GRANT_SEQUENCES).format(role=role_id))
         cursor.execute(sql.SQL(RoleSqlTemplates.ALTER_DEFAULT_TABLES).format(role=role_id))
         cursor.execute(sql.SQL(RoleSqlTemplates.ALTER_DEFAULT_SEQ).format(role=role_id))
+        cursor.execute(RoleSqlTemplates.CHECK_BACKUP_LOG_TABLE)
+        if cursor.fetchone():
+            cursor.execute(sql.SQL(RoleSqlTemplates.REVOKE_BACKUP_LOG).format(role=role_id))

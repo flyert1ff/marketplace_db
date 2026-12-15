@@ -1,0 +1,52 @@
+{% extends "shop/base.html" %}
+{% block title %}Промокоды{% endblock %}
+{% block content %}
+<h3 class="mb-3">Управление промокодами</h3>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Создать промокод</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ promo_form.as_p }}
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Создать</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-footer bg-white py-2">
+                {% include "shop/includes/pagination.html" with page_obj=promocodes %}
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr><th>Код</th><th>Скидка</th><th>Действует до</th><th>Использований</th><th>Действие</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for p in promocodes %}
+                        <tr>
+                            <td><code>{{ p.code }}</code></td>
+                            <td>-{{ p.discount_percent }}%</td>
+                            <td>{{ p.valid_until|date:"d.m.Y H:i" }}</td>
+                            <td>{{ p.used_count }}</td>
+                            <td>
+                                <form method="post" action="{% url 'promocode_delete' p.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Удалить промокод?')">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="text-center text-muted">Промокодов нет</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

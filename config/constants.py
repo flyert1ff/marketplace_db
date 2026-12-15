@@ -43,6 +43,8 @@ class RoleSqlTemplates:
     GRANT_SEQUENCES        = 'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {role}'
     ALTER_DEFAULT_TABLES   = 'ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO {role}'
     ALTER_DEFAULT_SEQ      = 'ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO {role}'
+    CHECK_BACKUP_LOG_TABLE = "SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'backup_log'"
+    REVOKE_BACKUP_LOG      = 'REVOKE UPDATE, DELETE, TRUNCATE ON TABLE backup_log FROM {role}'
 
 
 class RoleMessages:

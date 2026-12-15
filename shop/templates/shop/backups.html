@@ -19,6 +19,10 @@
     <div class="card-header">
         <strong>Журнал операций (политика ротации: хранение копий 7 суток)</strong>
     </div>
+    <div class="card-footer bg-white py-2">
+            {% include "shop/includes/pagination.html" with page_obj=backup_logs %}
+    </div>
+
     <div class="table-responsive">
         <table class="table table-sm table-bordered table-striped mb-0">
             <thead class="table-dark">

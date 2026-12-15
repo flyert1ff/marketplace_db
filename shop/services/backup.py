@@ -34,7 +34,7 @@ class BackupService:
         return (
             BackupLog.objects
             .select_related('initiated_by')
-            .order_by('-created_at')[:BackupConfig.LOGS_LIMIT]
+            .order_by('-created_at')
         )
 
     @staticmethod

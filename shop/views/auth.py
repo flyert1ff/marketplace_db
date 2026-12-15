@@ -10,7 +10,9 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator
 
+from shop.constants.web import PaginationConfig, PaginationParams
 from shop.constants.auth import RoleNames
 from shop.constants.web import (
     ContextKeys,
@@ -72,8 +74,12 @@ def user_list_view(request: HttpRequest) -> HttpResponse:
     Returns:
         страница со списком учетных записей и их статусами
     """
-    users = User.objects.prefetch_related(UserQueryFields.GROUPS).order_by(UserQueryFields.USERNAME)
-    return render(request, TemplatePaths.USER_LIST, {ContextKeys.USERS: users})
+    users_qs = User.objects.prefetch_related(UserQueryFields.GROUPS).order_by(UserQueryFields.USERNAME)
+    page_obj = Paginator(users_qs, PaginationConfig.DEFAULT_PAGE_SIZE).get_page(
+        request.GET.get(PaginationParams.PAGE)
+    )
+    return render(request, TemplatePaths.USER_LIST, {ContextKeys.USERS: page_obj})
+
 
 
 @require_POST

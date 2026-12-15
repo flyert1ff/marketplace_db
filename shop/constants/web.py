@@ -4,48 +4,60 @@
 class RoutePaths:
     """Определяет URL-пути веб-интерфейса приложения"""
 
-    HOME                 = ''
-    LOGIN                = 'login/'
-    LOGOUT               = 'logout/'
-    PASSWORD_CHANGE      = 'password-change/'
-    USER_LIST            = 'users/'
-    USER_TOGGLE          = 'users/<int:user_id>/toggle/'
-    CATALOG              = 'catalog/'
-    PRODUCT_DETAIL       = 'products/<int:product_id>/'
-    ORDER_CREATE         = 'offers/<int:offer_id>/buy/'
-    MY_ORDERS            = 'my-orders/'
-    SELLER_OFFERS        = 'seller/offers/'
-    SELLER_OFFER_CREATE  = 'seller/offers/create/'
-    SELLER_OFFER_EDIT    = 'seller/offers/<int:offer_id>/edit/'
-    SELLER_OFFER_DELETE  = 'seller/offers/<int:offer_id>/delete/'
-    SELLER_IMPORT        = 'seller/import/'
-    SELLER_IMPORT_SAMPLE = 'seller/import/sample/'
-    REPORTS              = 'reports/'
-    BACKUPS              = 'backups/'
-    BACKUP_RUN           = 'backups/run/'
+    HOME                     = ''
+    LOGIN                    = 'login/'
+    LOGOUT                   = 'logout/'
+    PASSWORD_CHANGE          = 'password-change/'
+    USER_LIST                = 'users/'
+    USER_TOGGLE              = 'users/<int:user_id>/toggle/'
+    CATALOG                  = 'catalog/'
+    PRODUCT_DETAIL           = 'products/<int:product_id>/'
+    ORDER_CREATE             = 'offers/<int:offer_id>/buy/'
+    MY_ORDERS                = 'my-orders/'
+    SELLER_OFFERS            = 'seller/offers/'
+    SELLER_OFFER_CREATE      = 'seller/offers/create/'
+    SELLER_OFFER_EDIT        = 'seller/offers/<int:offer_id>/edit/'
+    SELLER_OFFER_DELETE      = 'seller/offers/<int:offer_id>/delete/'
+    SELLER_IMPORT            = 'seller/import/'
+    SELLER_IMPORT_SAMPLE     = 'seller/import/sample/'
+    REPORTS                  = 'reports/'
+    BACKUPS                  = 'backups/'
+    BACKUP_RUN               = 'backups/run/'
+    PROMOCODES               = 'promocodes/'
+    PROMOCODE_DELETE         = 'promocodes/<int:promo_id>/delete/'
+    ADMIN_CATALOG            = 'manage-catalog/'
+    CATEGORY_DELETE          = 'manage-catalog/categories/<int:cat_id>/delete/'
+    PRODUCT_DELETE           = 'manage-catalog/products/<int:prod_id>/delete/'
+    SELLER_OFFER_NEW_PRODUCT = 'seller/offers/new-product/'
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
 
-    HOME                 = 'home'
-    LOGIN                = 'login'
-    LOGOUT               = 'logout'
-    PASSWORD_CHANGE      = 'password_change'
-    USER_LIST            = 'user_list'
-    USER_TOGGLE          = 'user_toggle'
-    CATALOG              = 'catalog'
-    PRODUCT_DETAIL       = 'product_detail'
-    ORDER_CREATE         = 'order_create'
-    MY_ORDERS            = 'my_orders'
-    SELLER_OFFERS        = 'seller_offers'
-    SELLER_OFFER_CREATE  = 'seller_offer_create'
-    SELLER_OFFER_EDIT    = 'seller_offer_edit'
-    SELLER_OFFER_DELETE  = 'seller_offer_delete'
-    SELLER_IMPORT        = 'seller_import'
-    SELLER_IMPORT_SAMPLE = 'seller_import_sample'
-    REPORTS              = 'reports'
-    BACKUPS              = 'backups'
-    BACKUP_RUN           = 'backup_run'
+    HOME                     = 'home'
+    LOGIN                    = 'login'
+    LOGOUT                   = 'logout'
+    PASSWORD_CHANGE          = 'password_change'
+    USER_LIST                = 'user_list'
+    USER_TOGGLE              = 'user_toggle'
+    CATALOG                  = 'catalog'
+    PRODUCT_DETAIL           = 'product_detail'
+    ORDER_CREATE             = 'order_create'
+    MY_ORDERS                = 'my_orders'
+    SELLER_OFFERS            = 'seller_offers'
+    SELLER_OFFER_CREATE      = 'seller_offer_create'
+    SELLER_OFFER_EDIT        = 'seller_offer_edit'
+    SELLER_OFFER_DELETE      = 'seller_offer_delete'
+    SELLER_IMPORT            = 'seller_import'
+    SELLER_IMPORT_SAMPLE     = 'seller_import_sample'
+    REPORTS                  = 'reports'
+    BACKUPS                  = 'backups'
+    BACKUP_RUN               = 'backup_run'
+    PROMOCODES               = 'promocodes'
+    PROMOCODE_DELETE         = 'promocode_delete'
+    ADMIN_CATALOG            = 'admin_catalog'
+    CATEGORY_DELETE          = 'category_delete'
+    PRODUCT_DELETE           = 'product_delete'
+    SELLER_OFFER_NEW_PRODUCT = 'seller_offer_new_product'
 
 
 class TemplatePaths:
@@ -65,6 +77,8 @@ class TemplatePaths:
     SELLER_IMPORT   = 'shop/seller_import.html'
     REPORTS         = 'shop/reports.html'
     BACKUPS         = 'shop/backups.html'
+    PROMOCODES      = 'shop/promocodes.html'
+    ADMIN_CATALOG   = 'shop/admin_catalog.html'
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
@@ -91,6 +105,13 @@ class ContextKeys:
     REPORT_PARAMS        = 'report_params'
     BACKUP_LOGS          = 'backup_logs'
     BACKUP_FAILED_EXISTS = 'backup_failed_exists'
+    PROMOCODES           = 'promocodes'
+    PROMO_FORM           = 'promo_form'
+    CATEGORY_FORM        = 'category_form'
+    PRODUCT_FORM         = 'product_form'
+    PRODUCTS             = 'products'
+    CAT_EXTRA            = 'cat_extra'
+    PROD_EXTRA           = 'prod_extra'
 
 
 
@@ -109,3 +130,17 @@ class WebMessages:
     USER_ACTIVATED   = 'Учетная запись пользователя разблокирована'
     USER_DEACTIVATED = 'Учетная запись пользователя заблокирована'
     ACCESS_DENIED    = 'Недостаточно прав для доступа к разделу'
+
+class PaginationParams:
+    """Определяет имена GET-параметров постраничного вывода"""
+
+    PAGE      = 'page'
+    CAT_PAGE  = 'cat_page'
+    PROD_PAGE = 'prod_page'
+
+
+class PaginationConfig:
+    """Определяет количество элементов на одной странице списков"""
+
+    DEFAULT_PAGE_SIZE = 10
+    ORDERS_PAGE_SIZE  = 5
