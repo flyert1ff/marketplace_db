@@ -8,6 +8,7 @@ from shop.views.catalog import catalog_list_view, product_detail_view
 from shop.views.importer import sample_csv_download_view, seller_import_view
 from shop.views.reports import reports_dashboard_view
 from shop.views.backup import backups_dashboard_view, backup_run_view
+from shop.views.registration import admin_user_create_view, register_customer_view
 from shop.views.seller import (
     seller_offers_view, offer_create_view,
     offer_delete_view, offer_edit_view,
@@ -53,7 +54,7 @@ urlpatterns = [
     path(RoutePaths.CATEGORY_DELETE,          category_delete_view,             name=RouteNames.CATEGORY_DELETE),
     path(RoutePaths.PRODUCT_DELETE,           product_delete_view,              name=RouteNames.PRODUCT_DELETE),
     path(RoutePaths.SELLER_OFFER_NEW_PRODUCT, offer_create_with_product_view,   name=RouteNames.SELLER_OFFER_NEW_PRODUCT),
-
-
+    path(RoutePaths.REGISTER,                 register_customer_view,           name=RouteNames.REGISTER),
+    path(RoutePaths.USER_CREATE,              admin_user_create_view,           name=RouteNames.USER_CREATE),
 
 ]

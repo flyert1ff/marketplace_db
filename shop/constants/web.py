@@ -29,6 +29,8 @@ class RoutePaths:
     CATEGORY_DELETE          = 'manage-catalog/categories/<int:cat_id>/delete/'
     PRODUCT_DELETE           = 'manage-catalog/products/<int:prod_id>/delete/'
     SELLER_OFFER_NEW_PRODUCT = 'seller/offers/new-product/'
+    REGISTER                 = 'register/'
+    USER_CREATE              = 'users/create/'
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
@@ -58,6 +60,9 @@ class RouteNames:
     CATEGORY_DELETE          = 'category_delete'
     PRODUCT_DELETE           = 'product_delete'
     SELLER_OFFER_NEW_PRODUCT = 'seller_offer_new_product'
+    REGISTER                 = 'register'
+    USER_CREATE              = 'user_create'
+
 
 
 class TemplatePaths:
@@ -79,6 +84,9 @@ class TemplatePaths:
     BACKUPS         = 'shop/backups.html'
     PROMOCODES      = 'shop/promocodes.html'
     ADMIN_CATALOG   = 'shop/admin_catalog.html'
+    REGISTER        = 'shop/register.html'
+    USER_CREATE     = 'shop/user_create.html'
+
 
 class ContextKeys:
     """Определяет ключи словарей контекста, передаваемых в шаблоны"""
