@@ -7,7 +7,10 @@ from django.db import IntegrityError, transaction
 from django.db.models import QuerySet
 
 from shop.constants.seller import SellerLookups, SellerMessages
-from shop.models import Product, ProductOffer, Seller
+from shop.models import (
+    Product, ProductOffer,
+    Seller, Category
+)
 
 
 class SellerOfferService:
@@ -163,3 +166,45 @@ class SellerOfferService:
             offer.delete()
         except IntegrityError as err:
             raise ValueError(SellerMessages.OFFER_DELETE_RESTRICTED) from err
+
+    @staticmethod
+    @transaction.atomic
+    def create_product_and_offer(
+        user: AbstractBaseUser,
+        category: Category,
+        name: str,
+        description: str,
+        price: Decimal,
+        stock_quantity: int,
+    ) -> ProductOffer:
+        """Атомарно создает новую карточку товара и предложение текущего продавца
+
+        Args:
+            user:           аутентифицированный пользователь-продавец
+            category:       выбранная категория каталога
+            name:           название нового товара
+            description:    текстовое описание товара
+            price:          цена предложения
+            stock_quantity: начальный остаток на складе
+
+        Returns:
+            созданный объект ProductOffer
+
+        Raises:
+            ValueError: при нарушении бизнес-правил или ограничений целостности БД
+        """
+        seller = SellerOfferService.get_seller_for_user(user)
+        try:
+            product = Product.objects.create(
+                category=category,
+                name=name.strip(),
+                description=description.strip(),
+            )
+            return ProductOffer.objects.create(
+                product=product,
+                seller=seller,
+                price=price,
+                stock_quantity=stock_quantity,
+            )
+        except IntegrityError as err:
+            raise ValueError(SellerMessages.DB_CONSTRAINT_ERROR) from err
