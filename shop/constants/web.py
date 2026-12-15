@@ -120,7 +120,7 @@ class ContextKeys:
     PRODUCTS             = 'products'
     CAT_EXTRA            = 'cat_extra'
     PROD_EXTRA           = 'prod_extra'
-
+    STATS                = 'stats'
 
 
 class UserQueryFields:
