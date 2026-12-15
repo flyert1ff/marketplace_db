@@ -1,7 +1,10 @@
 {% extends "shop/base.html" %}
 {% block title %}Пользователи{% endblock %}
 {% block content %}
-<h3 class="mb-3">Управление учетными записями</h3>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Управление учетными записями</h3>
+    <a href="{% url 'user_create' %}" class="btn btn-success btn-sm">+ Создать пользователя</a>
+</div>
 <table class="table table-bordered bg-white shadow-sm">
     <thead class="table-dark">
         <tr>
