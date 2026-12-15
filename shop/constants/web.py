@@ -110,6 +110,8 @@ class ContextKeys:
     CATEGORY_FORM        = 'category_form'
     PRODUCT_FORM         = 'product_form'
     PRODUCTS             = 'products'
+    CAT_EXTRA            = 'cat_extra'
+    PROD_EXTRA           = 'prod_extra'
 
 
 
@@ -128,3 +130,17 @@ class WebMessages:
     USER_ACTIVATED   = 'Учетная запись пользователя разблокирована'
     USER_DEACTIVATED = 'Учетная запись пользователя заблокирована'
     ACCESS_DENIED    = 'Недостаточно прав для доступа к разделу'
+
+class PaginationParams:
+    """Определяет имена GET-параметров постраничного вывода"""
+
+    PAGE      = 'page'
+    CAT_PAGE  = 'cat_page'
+    PROD_PAGE = 'prod_page'
+
+
+class PaginationConfig:
+    """Определяет количество элементов на одной странице списков"""
+
+    DEFAULT_PAGE_SIZE = 10
+    ORDERS_PAGE_SIZE  = 5

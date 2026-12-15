@@ -1,0 +1,87 @@
+{% extends "shop/base.html" %}
+{% block title %}Справочники каталога{% endblock %}
+{% block content %}
+<h3 class="mb-3">Управление категориями и карточками товаров</h3>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Добавить категорию</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create_category">
+                    {{ category_form.as_p }}
+                    <button type="submit" class="btn btn-primary btn-sm">Создать категорию</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Добавить карточку товара</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create_product">
+                    {{ product_form.as_p }}
+                    <button type="submit" class="btn btn-success btn-sm">Создать товар</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Категории ({{ categories.paginator.count }})</strong></div>
+            <table class="table table-sm table-bordered mb-0">
+                <thead class="table-light"><tr><th>Название</th><th>Родитель</th><th></th></tr></thead>
+                <tbody>
+                {% for cat in categories %}
+                    <tr>
+                        <td>{{ cat.name }}</td>
+                        <td class="text-muted small">{{ cat.parent.name|default:"—" }}</td>
+                        <td class="text-end">
+                            <form method="post" action="{% url 'category_delete' cat.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm">×</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div class="card-footer bg-white py-2">
+                {% include "shop/includes/pagination.html" with page_obj=categories param_name="cat_page" extra_query=cat_extra %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Товары ({{ products.paginator.count }})</strong></div>
+            <table class="table table-sm table-bordered mb-0">
+                <thead class="table-light"><tr><th>Товар</th><th>Категория</th><th></th></tr></thead>
+                <tbody>
+                {% for prod in products %}
+                    <tr>
+                        <td>{{ prod.name }}</td>
+                        <td class="text-muted small">{{ prod.category.name }}</td>
+                        <td class="text-end">
+                            <form method="post" action="{% url 'product_delete' prod.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm">×</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div class="card-footer bg-white py-2">
+                {% include "shop/includes/pagination.html" with page_obj=products param_name="prod_page" extra_query=prod_extra %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

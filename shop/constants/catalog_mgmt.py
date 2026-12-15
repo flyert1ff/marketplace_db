@@ -70,6 +70,8 @@ class CatalogMgmtLabels:
     LABEL_DESCRIPTION       = 'Описание товара'
     LABEL_PRICE             = 'Цена (руб.)'
     LABEL_STOCK             = 'Остаток на складе'
+    EMPTY_CHOICE_OPTION     = '— Выберите значение —'
+    NO_PARENT_CATEGORY      = '— Корневая категория —'
 
 
 class CatalogMgmtMessages:

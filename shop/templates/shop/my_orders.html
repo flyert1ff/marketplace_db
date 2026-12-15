@@ -29,4 +29,5 @@
 {% empty %}
 <div class="alert alert-info">У вас пока нет заказов. Перейдите в <a href="{% url 'catalog' %}">каталог</a>!</div>
 {% endfor %}
+{% include "shop/includes/pagination.html" with page_obj=orders %}
 {% endblock %}

@@ -137,7 +137,7 @@ class CatalogAdminService:
         return (
             Product.objects
             .select_related(CatalogMgmtQueries.CATEGORY)
-            .order_by(CatalogMgmtQueries.ORDER_ID_DESC)[:CatalogMgmtQueries.PRODUCTS_LIMIT]
+            .order_by(CatalogMgmtQueries.ORDER_ID_DESC)
         )
 
     @staticmethod

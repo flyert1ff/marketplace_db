@@ -5,7 +5,9 @@ from django.db import IntegrityError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator
 
+from shop.constants.web import PaginationConfig, PaginationParams
 from shop.constants.auth import RoleNames
 from shop.constants.domain import DefaultValues
 from shop.constants.order import OrderMessages, OrderParams
@@ -60,5 +62,8 @@ def my_orders_view(request: HttpRequest) -> HttpResponse:
     Returns:
         отрендеренная HTML-страница со списком заказов и их позиций
     """
-    orders = OrderService.get_customer_orders(request.user)
-    return render(request, TemplatePaths.MY_ORDERS, {ContextKeys.ORDERS: orders})
+    orders_qs = OrderService.get_customer_orders(request.user)
+    page_obj  = Paginator(orders_qs, PaginationConfig.ORDERS_PAGE_SIZE).get_page(
+        request.GET.get(PaginationParams.PAGE)
+    )
+    return render(request, TemplatePaths.MY_ORDERS, {ContextKeys.ORDERS: page_obj})

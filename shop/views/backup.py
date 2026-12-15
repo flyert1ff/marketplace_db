@@ -4,7 +4,9 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator
 
+from shop.constants.web import PaginationConfig, PaginationParams
 from shop.constants.auth import RoleNames
 from shop.constants.backup import (
     BackupMessages,
@@ -26,8 +28,12 @@ def backups_dashboard_view(request: HttpRequest) -> HttpResponse:
     Returns:
         отрендеренная HTML-страница управления резервными копиями
     """
+    logs_qs  = BackupService.get_recent_logs()
+    page_obj = Paginator(logs_qs, PaginationConfig.DEFAULT_PAGE_SIZE).get_page(
+        request.GET.get(PaginationParams.PAGE)
+    )
     context = {
-        ContextKeys.BACKUP_LOGS:          BackupService.get_recent_logs(),
+        ContextKeys.BACKUP_LOGS:          page_obj,
         ContextKeys.BACKUP_FAILED_EXISTS: BackupService.has_latest_failure(),
     }
     return render(request, TemplatePaths.BACKUPS, context)
