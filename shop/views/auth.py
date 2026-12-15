@@ -23,7 +23,7 @@ from shop.constants.web import (
 )
 from shop.decorators import role_required
 from shop.services.auth import AuthService
-
+from shop.services.dashboard import DashboardService
 
 class ShopLoginView(LoginView):
     """Отображает форму входа в систему и выполняет аутентификацию
@@ -50,19 +50,18 @@ class ShopPasswordChangeView(SuccessMessageMixin, PasswordChangeView):
     success_url     = reverse_lazy(RouteNames.HOME)
     success_message = WebMessages.PASSWORD_CHANGED
 
-
 @login_required
 def home_view(request: HttpRequest) -> HttpResponse:
-    """Отображает стартовую панель пользователя согласно его роли
+    """Отображает стартовую панель пользователя со статистикой согласно его роли
 
     Args:
         request: входящий HTTP-запрос
 
     Returns:
-        отрендеренная главная страница
+        отрендеренная главная страница с KPI-карточками
     """
-    return render(request, TemplatePaths.HOME)
-
+    stats = DashboardService.get_stats_for_user(request.user)
+    return render(request, TemplatePaths.HOME, {ContextKeys.STATS: stats})
 
 @role_required(RoleNames.ADMIN)
 def user_list_view(request: HttpRequest) -> HttpResponse:
