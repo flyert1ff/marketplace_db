@@ -2,16 +2,22 @@
 
 from decimal import Decimal, InvalidOperation
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.views.decorators.http import require_POST
+from django.shortcuts import render, redirect
 
+from shop.forms.review import ReviewForm
+from shop.constants.auth import RoleNames
 from shop.constants.catalog import CatalogConfig, CatalogParams, CatalogSortConfig
 from shop.constants.domain import DefaultValues
-from shop.constants.web import ContextKeys, TemplatePaths
+from shop.constants.web import ContextKeys, TemplatePaths, RouteNames
+from shop.constants.review import ReviewFormFields, ReviewMessages
+from shop.services.review import ReviewMessages, ReviewService
 from shop.services.catalog import CatalogService
-
+from shop.decorators import role_required
 
 def _parse_optional_int(raw_value: str | None) -> int | None:
     """Безопасно преобразует строковый параметр в целое число
@@ -39,11 +45,14 @@ def _parse_optional_decimal(raw_value: str | None) -> Decimal | None:
     Returns:
         объект Decimal или None при некорректном значении
     """
-    if not raw_value:
+    if not raw_value or not raw_value.strip():
         return None
     try:
-        return Decimal(raw_value)
-    except InvalidOperation:
+        val = Decimal(raw_value.strip())
+        if not val.is_finite():
+            return None
+        return val
+    except (InvalidOperation, TypeError):
         return None
 
 
@@ -103,8 +112,38 @@ def product_detail_view(request: HttpRequest, product_id: int) -> HttpResponse:
     """
     product, offers, reviews = CatalogService.get_product_detail(product_id)
     context = {
-        ContextKeys.PRODUCT: product,
-        ContextKeys.OFFERS:  offers,
-        ContextKeys.REVIEWS: reviews,
+        ContextKeys.PRODUCT:     product,
+        ContextKeys.OFFERS:      offers,
+        ContextKeys.REVIEWS:     reviews,
+        ContextKeys.REVIEW_FORM: ReviewForm()
     }
     return render(request, TemplatePaths.PRODUCT_DETAIL, context)
+
+@require_POST
+@role_required(RoleNames.CUSTOMER)
+def leave_review_view(request: HttpRequest, product_id: int) -> HttpResponse:
+    """Обрабатывает отправку или обновление отзыва покупателя на товар
+
+    Args:
+        request:    входящий HTTP-запрос (POST)
+        product_id: идентификатор товара
+
+    Returns:
+        редирект обратно на страницу карточки товара
+    """
+    form = ReviewForm(request.POST)
+    if form.is_valid():
+        try:
+            ReviewService.save_review(
+                user=request.user,
+                product_id=product_id,
+                rating=form.cleaned_data[ReviewFormFields.RATING],
+                comment=form.cleaned_data[ReviewFormFields.COMMENT],
+            )
+            messages.success(request, ReviewMessages.REVIEW_SAVED)
+        except ValueError as err:
+            messages.error(request, str(err))
+    else:
+        messages.error(request, ReviewMessages.DB_ERROR)
+
+    return redirect(RouteNames.PRODUCT_DETAIL, product_id=product_id)

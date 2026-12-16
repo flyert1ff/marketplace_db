@@ -10,9 +10,9 @@ from decimal import Decimal, InvalidOperation
 
 from django.contrib.auth.models import AbstractBaseUser
 from django.core.files.uploadedfile import UploadedFile
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, transaction, DataError
 
-from shop.constants.domain import DefaultValues, FieldLengths
+from shop.constants.domain import DefaultValues, FieldLengths, DomainBounds
 from shop.constants.import_data import (
     ApiJsonKeys,
     ImportColumns,
@@ -181,7 +181,7 @@ class OfferImportService:
                     created_cnt += 1
                 else:
                     updated_cnt += 1
-            except IntegrityError:
+            except (DataError, IntegrityError):
                 rejected.append(RejectedRow(idx, title, ImportMessages.DB_ERROR))
 
         return OfferImportService._finalize_report(
@@ -271,6 +271,8 @@ class OfferImportService:
         """
         try:
             price = Decimal(raw_price)
+            if not price.is_finite() or price <= ImportConfig.MIN_PRICE_EXCLUSIVE or price > DomainBounds.MAX_PRICE:
+                return ImportMessages.INVALID_PRICE
         except InvalidOperation:
             return ImportMessages.INVALID_PRICE
         if price <= ImportConfig.MIN_PRICE_EXCLUSIVE:
@@ -278,6 +280,8 @@ class OfferImportService:
 
         try:
             stock = int(raw_stock)
+            if stock < ImportConfig.MIN_STOCK or stock > DomainBounds.MAX_STOCK:
+                return ImportMessages.INVALID_STOCK
         except ValueError:
             return ImportMessages.INVALID_STOCK
         if stock < ImportConfig.MIN_STOCK:
@@ -323,7 +327,7 @@ class OfferImportService:
             if created:
                 return created_cnt + 1, updated_cnt
             return created_cnt, updated_cnt + 1
-        except IntegrityError:
+        except (DataError, IntegrityError):
             rejected.append(RejectedRow(row_num, item_name, ImportMessages.DB_ERROR))
             return created_cnt, updated_cnt
 

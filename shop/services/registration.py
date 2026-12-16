@@ -3,7 +3,7 @@
 from datetime import date
 
 from django.contrib.auth.models import Group, User
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError,DataError, transaction
 
 from shop.constants.auth import RoleNames
 from shop.constants.choices import GenderChoices
@@ -81,7 +81,7 @@ class UserAccountService:
                 gender=gender,
             )
             return user
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(AccountMessages.DB_ERROR) from err
 
     @staticmethod
@@ -156,7 +156,7 @@ class UserAccountService:
                 bank_account=data['bank_account'].strip(),
             )
             return user
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(AccountMessages.DB_ERROR) from err
 
     @staticmethod

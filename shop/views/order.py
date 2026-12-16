@@ -1,7 +1,7 @@
 """Содержит представления оформления заказа и просмотра истории покупок"""
 
 from django.contrib import messages
-from django.db import IntegrityError
+from django.db import IntegrityError, DataError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
@@ -46,7 +46,7 @@ def place_order_view(request: HttpRequest, offer_id: int) -> HttpResponse:
         return redirect(RouteNames.MY_ORDERS)
     except ValueError as err:
         messages.error(request, str(err))
-    except IntegrityError:
+    except (IntegrityError, DataError):
         messages.error(request, OrderMessages.DB_INTEGRITY_ERROR)
 
     return redirect(request.META.get('HTTP_REFERER') or RouteNames.CATALOG)
@@ -67,3 +67,42 @@ def my_orders_view(request: HttpRequest) -> HttpResponse:
         request.GET.get(PaginationParams.PAGE)
     )
     return render(request, TemplatePaths.MY_ORDERS, {ContextKeys.ORDERS: page_obj})
+
+@require_POST
+@role_required(RoleNames.CUSTOMER)
+def pay_order_view(request: HttpRequest, order_id: int) -> HttpResponse:
+    """Обрабатывает оплату созданного заказа покупателем
+
+    Args:
+        request:  входящий HTTP-запрос (POST)
+        order_id: идентификатор заказа
+
+    Returns:
+        редирект на список заказов с уведомлением
+    """
+    try:
+        order = OrderService.pay_order(request.user, order_id)
+        messages.success(request, OrderMessages.ORDER_PAID.format(order_id=order.pk))
+    except (ValueError, IntegrityError, DataError) as err:
+        messages.error(request, str(err))
+    return redirect(RouteNames.MY_ORDERS)
+
+
+@require_POST
+@role_required(RoleNames.CUSTOMER)
+def cancel_order_view(request: HttpRequest, order_id: int) -> HttpResponse:
+    """Обрабатывает отмену заказа с возвратом товаров на склад
+
+    Args:
+        request:  входящий HTTP-запрос (POST)
+        order_id: идентификатор заказа
+
+    Returns:
+        редирект на список заказов с уведомлением
+    """
+    try:
+        order = OrderService.cancel_order(request.user, order_id)
+        messages.success(request, OrderMessages.ORDER_CANCELLED.format(order_id=order.pk))
+    except (ValueError, IntegrityError, DataError) as err:
+        messages.error(request, str(err))
+    return redirect(RouteNames.MY_ORDERS)

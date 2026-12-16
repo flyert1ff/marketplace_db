@@ -1,5 +1,6 @@
 """Содержит константы маршрутов, шаблонов, ключей контекста и сообщений интерфейса"""
 
+from decimal import Decimal
 
 class RoutePaths:
     """Определяет URL-пути веб-интерфейса приложения"""
@@ -31,6 +32,9 @@ class RoutePaths:
     SELLER_OFFER_NEW_PRODUCT = 'seller/offers/new-product/'
     REGISTER                 = 'register/'
     USER_CREATE              = 'users/create/'
+    ORDER_PAY                = 'orders/<int:order_id>/pay/'
+    ORDER_CANCEL             = 'orders/<int:order_id>/cancel/'
+    PRODUCT_REVIEW           = 'products/<int:product_id>/review/'
 
 class RouteNames:
     """Определяет именованные маршруты Django для шаблонов и редиректов"""
@@ -62,6 +66,10 @@ class RouteNames:
     SELLER_OFFER_NEW_PRODUCT = 'seller_offer_new_product'
     REGISTER                 = 'register'
     USER_CREATE              = 'user_create'
+    ORDER_PAY                = 'order_pay'
+    ORDER_CANCEL             = 'order_cancel'
+    PRODUCT_REVIEW           = 'product_review'
+
 
 
 
@@ -121,6 +129,7 @@ class ContextKeys:
     CAT_EXTRA            = 'cat_extra'
     PROD_EXTRA           = 'prod_extra'
     STATS                = 'stats'
+    REVIEW_FORM          = 'review_form'
 
 
 class UserQueryFields:

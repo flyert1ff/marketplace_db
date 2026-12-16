@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
 
+from shop.constants.domain import DomainBounds
 from shop.constants.catalog import CatalogLookups
 from shop.constants.choices import OrderStatusChoices
 from shop.constants.order import (
@@ -47,6 +48,10 @@ class OrderService:
 
         if quantity < OrderMath.MIN_QUANTITY:
             raise ValueError(OrderMessages.INVALID_QUANTITY)
+
+        if quantity > DomainBounds.MAX_ORDER_QTY:
+            raise ValueError(OrderMessages.MAX_QTY_EXCEEDED.format(max_qty=DomainBounds.MAX_ORDER_QTY))
+
 
         offer = (
             ProductOffer.objects
@@ -141,3 +146,78 @@ class OrderService:
             )
             .order_by(OrderLookups.ORDER_DATE_DESC)
         )
+    @staticmethod
+    @transaction.atomic
+    def pay_order(user: AbstractBaseUser, order_id: int) -> OrderInfo:
+        """Переводит неоплаченный заказ покупателя в статус PAID
+
+        Args:
+            user:     аутентифицированный покупатель
+            order_id: идентификатор заказа
+
+        Returns:
+            обновленный объект OrderInfo
+
+        Raises:
+            ValueError: если заказ не найден, чужой или уже обработан
+        """
+        customer = Customer.objects.filter(user=user).first()
+        if customer is None:
+            raise ValueError(OrderMessages.CUSTOMER_REQUIRED)
+
+        order = OrderInfo.objects.select_for_update().filter(pk=order_id, customer=customer).first()
+        if order is None:
+            raise ValueError(OrderMessages.ORDER_NOT_FOUND)
+        if order.status != OrderStatusChoices.CREATED:
+            raise ValueError(OrderMessages.ORDER_CANNOT_BE_CHANGED)
+
+        order.status = OrderStatusChoices.PAID
+        order.save(update_fields=['status'])
+        return order
+
+    @staticmethod
+    @transaction.atomic
+    def cancel_order(user: AbstractBaseUser, order_id: int) -> OrderInfo:
+        """Отменяет неоплаченный заказ и атомарно возвращает остатки на склад
+
+        Args:
+            user:     аутентифицированный покупатель
+            order_id: идентификатор заказа
+
+        Returns:
+            обновленный объект OrderInfo со статусом CANCELLED
+
+        Raises:
+            ValueError: если заказ не найден, чужой или уже не может быть отменен
+        """
+        customer = Customer.objects.filter(user=user).first()
+        if customer is None:
+            raise ValueError(OrderMessages.CUSTOMER_REQUIRED)
+
+        order = OrderInfo.objects.select_for_update().filter(pk=order_id, customer=customer).first()
+        if order is None:
+            raise ValueError(OrderMessages.ORDER_NOT_FOUND)
+        if order.status != OrderStatusChoices.CREATED:
+            raise ValueError(OrderMessages.ORDER_CANNOT_BE_CHANGED)
+
+        items     = list(order.order_items.all())
+        offer_ids = [item.offer_id for item in items]
+        offers    = {
+            offer.pk: offer
+            for offer in ProductOffer.objects.select_for_update().filter(pk__in=offer_ids).order_by('pk')
+        }
+        for item in items:
+            offer = offers.get(item.offer_id)
+            if offer is not None:
+                offer.stock_quantity += item.quantity
+                offer.save(update_fields=[OrderFields.STOCK_QUANTITY])
+
+        if order.promocode_id is not None:
+            promo = Promocode.objects.select_for_update().filter(pk=order.promocode_id).first()
+            if promo is not None and promo.used_count > 0:
+                promo.used_count -= OrderMath.ONE_INCREMENT
+                promo.save(update_fields=[OrderFields.USED_COUNT])
+
+        order.status = OrderStatusChoices.CANCELLED
+        order.save(update_fields=['status'])
+        return order

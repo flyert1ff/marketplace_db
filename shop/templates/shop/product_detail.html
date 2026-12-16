@@ -45,6 +45,18 @@
     {% endfor %}
     </tbody>
 </table>
+{% if user_role == role_names.CUSTOMER %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Оставить или обновить отзыв</h5>
+        <form method="post" action="{% url 'product_review' product.id %}">
+            {% csrf_token %}
+            {{ review_form.as_p }}
+            <button type="submit" class="btn btn-primary btn-sm">Опубликовать отзыв</button>
+        </form>
+    </div>
+</div>
+{% endif %}
 
 <h4>Отзывы покупателей ({{ reviews|length }})</h4>
 {% for review in reviews %}
