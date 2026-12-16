@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}Страница не найдена{% endblock %}
+{% block content %}
+<div class="alert alert-warning shadow-sm">
+    <h4>Ошибка 404: Страница не найдена</h4>
+    <p>Запрашиваемый адрес не существует или объект был удален.</p>
+    <a href="{% url 'home' %}" class="btn btn-dark btn-sm">На главную</a>
+</div>
+{% endblock %}

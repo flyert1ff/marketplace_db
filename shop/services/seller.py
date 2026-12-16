@@ -3,7 +3,7 @@
 from decimal import Decimal
 
 from django.contrib.auth.models import AbstractBaseUser
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, transaction, DataError
 from django.db.models import QuerySet
 
 from shop.constants.seller import SellerLookups, SellerMessages
@@ -114,7 +114,7 @@ class SellerOfferService:
                 price=price,
                 stock_quantity=stock_quantity,
             )
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(SellerMessages.DB_CONSTRAINT_ERROR) from err
 
 
@@ -145,7 +145,7 @@ class SellerOfferService:
         offer.stock_quantity = stock_quantity
         try:
             offer.save()
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(SellerMessages.DB_CONSTRAINT_ERROR) from err
         return offer
 
@@ -164,7 +164,7 @@ class SellerOfferService:
         offer = SellerOfferService.get_own_offer(user, offer_id)
         try:
             offer.delete()
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(SellerMessages.OFFER_DELETE_RESTRICTED) from err
 
     @staticmethod
@@ -206,5 +206,5 @@ class SellerOfferService:
                 price=price,
                 stock_quantity=stock_quantity,
             )
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(SellerMessages.DB_CONSTRAINT_ERROR) from err

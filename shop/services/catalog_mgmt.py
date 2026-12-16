@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, transaction, DataError
 from django.db.models import QuerySet
 
 from shop.constants.catalog_mgmt import CatalogMgmtMessages, CatalogMgmtQueries
@@ -47,7 +47,7 @@ class CatalogAdminService:
                 discount_percent=discount_percent,
                 valid_until=valid_until,
             )
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(CatalogMgmtMessages.DB_CONSTRAINT_ERROR) from err
 
     @staticmethod
@@ -104,7 +104,7 @@ class CatalogAdminService:
 
         try:
             return Category.objects.create(name=clean_name, parent=parent)
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(CatalogMgmtMessages.DB_CONSTRAINT_ERROR) from err
 
     @staticmethod
@@ -124,7 +124,7 @@ class CatalogAdminService:
             raise ValueError(CatalogMgmtMessages.CATEGORY_NOT_FOUND)
         try:
             category.delete()
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(CatalogMgmtMessages.CATEGORY_RESTRICTED) from err
 
     @staticmethod
@@ -175,5 +175,5 @@ class CatalogAdminService:
             raise ValueError(CatalogMgmtMessages.PRODUCT_NOT_FOUND)
         try:
             product.delete()
-        except IntegrityError as err:
+        except (IntegrityError, DataError) as err:
             raise ValueError(CatalogMgmtMessages.PRODUCT_RESTRICTED) from err

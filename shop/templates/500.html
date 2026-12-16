@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}Ошибка сервера{% endblock %}
+{% block content %}
+<div class="alert alert-danger shadow-sm">
+    <h4>Ошибка 500: Внутренняя ошибка сервера</h4>
+    <p>Произошел сбой при обработке запроса. Попробуйте вернуться назад.</p>
+    <a href="{% url 'home' %}" class="btn btn-dark btn-sm">На главную</a>
+</div>
+{% endblock %}

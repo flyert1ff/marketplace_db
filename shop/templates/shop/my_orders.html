@@ -12,6 +12,21 @@
             <span class="badge bg-info text-dark ms-2">{{ order.promocode.code }} (-{{ order.promocode.discount_percent }}%)</span>
             {% endif %}
         </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+            <strong class="text-primary">{{ order.total_amount }} ₽</strong>
+            {% if order.status == 'CREATED' %}
+            <form method="post" action="{% url 'order_pay' order.id %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm">Оплатить</button>
+            </form>
+            <form method="post" action="{% url 'order_cancel' order.id %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Отменить заказ и вернуть товары на склад?')">Отменить</button>
+            </form>
+            {% endif %}
+        </div>
+
         <div>
             <span class="badge bg-secondary me-2">{{ order.get_status_display }}</span>
             <strong class="text-primary">{{ order.total_amount }} ₽</strong>
@@ -29,5 +44,5 @@
 {% empty %}
 <div class="alert alert-info">У вас пока нет заказов. Перейдите в <a href="{% url 'catalog' %}">каталог</a>!</div>
 {% endfor %}
-{% include "shop/includes/pagination.html" with page_obj=orders %}
+{% include "shop/includes/pagination.html" with page_obj=orders %}  
 {% endblock %}
