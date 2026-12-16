@@ -76,6 +76,10 @@ class DomainBounds:
         TOTAL_AMOUNT_MIN:       минимально допустимая сумма заказа
         USED_COUNT_MIN:         минимальный счетчик использований
         FILE_SIZE_MIN:          минимальный размер файла
+        MAX_PRICE:              максимальная цена
+        MAX_STOCK               максимальное количество товара на складе
+        MAX_ORDER_QTY           максимальное количество товара в одном заказе
+
     """
 
     SELLER_RATING_MIN      = Decimal('0.00')
@@ -90,3 +94,6 @@ class DomainBounds:
     TOTAL_AMOUNT_MIN       = Decimal('0.00')
     USED_COUNT_MIN         = 0
     FILE_SIZE_MIN          = 0
+    MAX_PRICE              = Decimal('99999999.99')
+    MAX_STOCK              = 1000000
+    MAX_ORDER_QTY          = 1000
